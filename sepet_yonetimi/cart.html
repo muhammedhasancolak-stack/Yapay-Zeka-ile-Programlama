@@ -632,9 +632,10 @@
                     sepetiCiz();
                     return;
                 }
+                // Önceki hata mesajını temizle: kuponUygula() 'sepetGuncellendi'
+                // olayıyla sayfayı hemen yeniden çizdiği için bu satır ondan önce olmalı
+                kuponHataMesaji = '';
                 if (kuponUygula(kod)) {
-                    kuponHataMesaji = '';
-                    // sepetGuncellendi olayı sayfayı yeniden çizer
                     toastGoster(`${kod.toUpperCase()} kuponu uygulandı!`);
                 } else {
                     kuponHataMesaji = `"${kod}" geçersiz bir kupon kodu.`;

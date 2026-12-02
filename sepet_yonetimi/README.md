@@ -106,3 +106,39 @@ Betik, tasarım tutarlılığı için 1. adımın `index.html` dosyasından renk
 - [x] Sayfa yenilenince (F5) sepet içeriği kaybolmuyor.
 - [x] `cart.html` sayfasında `OGRENCI20` kuponu %20 indirimi genel toplama yansıtıyor. Örnek: 11.000 TL − 2.200 TL + 1.760 TL KDV = **10.560 TL**
 - [x] `checkout.html` sayfasında canlı kart önizlemesi, kartın dönmesi ve sipariş onay numarası çalışıyor.
+
+## Ekran Kaydı ve Ekran Görüntüleri
+
+Site yerel sunucuda (`python -m http.server`) Chromium tarayıcısında açıldı. Testler Playwright ile otomatik olarak çalıştırılırken ekran kaydı ve ekran görüntüleri alındı.
+
+**Video:** [`ekran_kaydi_sepet_yonetimi.mp4`](ekran_kaydi_sepet_yonetimi.mp4) (yaklaşık 50 saniye). Videoda şu akış var:
+
+1. Ana sayfadan iki ürün sepete ekleniyor ve bildirim çıkıyor.
+2. Sayfa yenileniyor (F5).
+3. Ürün detayından adet seçilerek ürün ekleniyor.
+4. Sepet sayfasında önce geçersiz, sonra `OGRENCI20` kuponu deneniyor.
+5. Ödeme formu dolduruluyor, canlı kart önizlemesi görünüyor ve CVV'de kart dönüyor.
+6. Sipariş onaylanıyor ve takip numarası çıkıyor.
+7. Sepet boşalıyor.
+
+| # | Ekran görüntüsü | Gösterilen |
+|---|---|---|
+| 1 | [01_ana_sayfa.png](ekran_goruntuleri/01_ana_sayfa.png) | Ana sayfa (vitrin) |
+| 2 | [02_sepete_ekleme_bildirimi.png](ekran_goruntuleri/02_sepete_ekleme_bildirimi.png) | Sepete ekleme bildirimi ve sayacın 2 olması |
+| 3 | [03_urun_detay_sepete_ekle.png](ekran_goruntuleri/03_urun_detay_sepete_ekle.png) | Ürün detayından adet seçerek ekleme |
+| 4 | [04_sepet.png](ekran_goruntuleri/04_sepet.png) | Sepet tablosu |
+| 5 | [05_gecersiz_kupon.png](ekran_goruntuleri/05_gecersiz_kupon.png) | Geçersiz kupon uyarısı |
+| 6 | [06_kupon_uygulanmis_sepet.png](ekran_goruntuleri/06_kupon_uygulanmis_sepet.png) | `OGRENCI20` uygulanmış sipariş özeti |
+| 7 | [07_odeme_dogrulama_hatalari.png](ekran_goruntuleri/07_odeme_dogrulama_hatalari.png) | Boş formda doğrulama hataları |
+| 8 | [08_canli_kart_onizleme.png](ekran_goruntuleri/08_canli_kart_onizleme.png) | Canlı kredi kartı önizlemesi |
+| 9 | [09_kart_arka_yuz_cvv.png](ekran_goruntuleri/09_kart_arka_yuz_cvv.png) | CVV alanında kartın arka yüzüne dönmesi |
+| 10 | [10_siparis_onay_takip_no.png](ekran_goruntuleri/10_siparis_onay_takip_no.png) | Sipariş onayı ve takip numarası |
+| 11 | [10b_siparis_fisi_tam.png](ekran_goruntuleri/10b_siparis_fisi_tam.png) | Sipariş fişinin tamamı |
+| 12 | [11_bos_sepet.png](ekran_goruntuleri/11_bos_sepet.png) | Sipariş sonrası boş sepet |
+| 13 | [12_mobil_sepet.png](ekran_goruntuleri/12_mobil_sepet.png) | Mobil görünüm |
+
+![Kupon uygulanmış sepet](ekran_goruntuleri/06_kupon_uygulanmis_sepet.png)
+![Canlı kart önizleme](ekran_goruntuleri/08_canli_kart_onizleme.png)
+![Sipariş onayı](ekran_goruntuleri/10_siparis_onay_takip_no.png)
+
+> **Not:** Ürün görselleri normalde `placehold.co` sitesinden geliyor, ama kaydın alındığı ortamda bu siteye erişim engelliydi. Bu yüzden kayıt sırasında görseller aynı renk ve ürün adıyla yerelde oluşturulan benzer yer tutucularla değiştirildi. Kendi bilgisayarınızda site gerçek `placehold.co` görselleriyle açılır. Sitenin kodunda bu yüzden hiçbir değişiklik yapılmadı.

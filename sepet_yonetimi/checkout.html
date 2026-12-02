@@ -916,6 +916,8 @@
             $(id).addEventListener('input', () => {
                 const alan = $(id).closest('.alan');
                 if (alan.classList.contains('hatali')) alanHatasi(id, kurallar[id]($(id).value.trim()));
+                // Hatalı alan kalmadıysa üstteki genel uyarıyı gizle
+                if (!form.querySelector('.alan.hatali')) $('form-genel-hata').classList.remove('goster');
             });
         });
 
