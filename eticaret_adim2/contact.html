@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim - TeknoMarket</title>
+    <style>
+        :root {
+            --bg-color: #0b0b16;
+            --card-bg: #13132b;
+            --text-color: #e2e8f0;
+            --accent-neon: #00f5d4;
+            --accent-pink: #f72585;
+            --accent-purple: #7209b7;
+            --border-color: #1f1f3d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        header {
+            background-color: rgba(19, 19, 43, 0.95);
+            border-bottom: 2px solid var(--accent-neon);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-neon);
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-neon);
+        }
+
+        .cart-icon {
+            position: relative;
+            background: var(--accent-purple);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        #sepet-sayac {
+            background: var(--accent-pink);
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--accent-neon);
+            margin-bottom: 3rem;
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
+        }
+
+        /* Info Cards Grid */
+        .info-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .info-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-neon);
+        }
+
+        .info-card h3 {
+            color: var(--accent-neon);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .info-card p {
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* Content Layout: Form & FAQ */
+        .contact-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        /* FAQ Section */
+        .faq-section h2, .form-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .accordion-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 1.2rem;
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            width: 100%;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .accordion-header:hover {
+            color: var(--accent-neon);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s;
+            padding: 0 1.2rem;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .accordion-item.active .accordion-body {
+            max-height: 150px;
+            padding: 0 1.2rem 1.2rem 1.2rem;
+        }
+
+        .accordion-item.active .accordion-header {
+            color: var(--accent-neon);
+        }
+
+        /* Form Section */
+        .form-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-control {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.9rem;
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-neon);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error-msg {
+            font-size: 0.8rem;
+            color: var(--accent-pink);
+            display: none;
+        }
+
+        .form-group.error .form-control {
+            border-color: var(--accent-pink);
+        }
+
+        .form-group.error .error-msg {
+            display: block;
+        }
+
+        .success-box {
+            background-color: rgba(0, 245, 212, 0.1);
+            border: 1px solid var(--accent-neon);
+            color: var(--accent-neon);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .btn-submit {
+            background: linear-gradient(45deg, var(--accent-pink), var(--accent-purple));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(247, 37, 133, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(247, 37, 133, 0.7);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .contact-content-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">TeknoMarket</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+                <li>
+                    <a href="cart.html" class="cart-icon">
+                        <span>Sepet</span>
+                        <span id="sepet-sayac">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <h1 class="page-title">Mağaza & İletişim Üssü</h1>
+
+        <!-- Mağaza Bilgi Kartları -->
+        <div class="info-cards-grid">
+            <div class="info-card">
+                <h3>🚀 Hızlı Kargo</h3>
+                <p>Hafta içi saat 16:00'ya kadar verilen tüm siparişler aynı gün kargoya verilir ve cyberpunk kurye ağıyla kapınıza ulaştırılır.</p>
+            </div>
+            <div class="info-card">
+                <h3>🛡️ Garanti Koşulları</h3>
+                <p>Tüm teknolojik ürünlerimiz resmi distribütör garantisi altında olup, 2 yıl boyunca birebir değişim güvencesi sunmaktadır.</p>
+            </div>
+            <div class="info-card">
+                <h3>💎 Müşteri Memnuniyeti</h3>
+                <p>7/24 aktif destek ekibimiz ve koşulsuz 14 gün iade garantimiz ile alışverişiniz tamamen güvence altındadır.</p>
+            </div>
+        </div>
+
+        <!-- İçerik Düzeni: SSS ve İletişim Formu -->
+        <div class="contact-content-grid">
+            
+            <!-- SSS Bölümü -->
+            <div class="faq-section">
+                <h2>Sıkça Sorulan Sorular</h2>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Siparişimi nasıl takip edebilirim?</span>
+                            <span>+</span>
+                        </button>
+                        <div class="accordion-body">
+                            Siparişiniz kargoya verildiğinde kayıtlı e-posta adresinize ve telefonunuza kargo takip numarası otomatik olarak gönderilmektedir.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>İade ve değişim süreci nasıl işler?</span>
+                            <span>+</span>
+                        </button>
+                        <div class="accordion-body">
+                            Ürünü teslim aldığınız tarihten itibaren 14 gün içinde orijinal kutusu ve faturasıyla birlikte ücretsiz olarak iade edebilirsiniz.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Ödeme seçenekleriniz nelerdir?</span>
+                            <span>+</span>
+                        </button>
+                        <div class="accordion-body">
+                            Kredi kartı, banka kartı ve kapıda ödeme seçeneklerinin yanı sıra güvenli altyapımız ile tek çekim veya taksitli ödeme yapabilirsiniz.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Teknik destek hizmetiniz var mı?</span>
+                            <span>+</span>
+                        </button>
+                        <div class="accordion-body">
+                            Satın aldığınız tüm donanım ve ekipmanlar için uzman teknisyenlerimizden dilediğiniz zaman canlı destek alabilirsiniz.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İletişim Formu -->
+            <div class="form-section">
+                <h2>Bize Ulaşın</h2>
+                <div id="basari-mesaji" class="success-box">
+                    Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.
+                </div>
+                <form id="iletisim-formu" novalidate>
+                    <div class="form-group" id="grup-ad">
+                        <label for="adsoyad">Ad Soyad</label>
+                        <input type="text" id="adsoyad" class="form-control" placeholder="Adınızı ve soyadınızı girin">
+                        <span class="error-msg">Ad Soyad alanı boş bırakılamaz.</span>
+                    </div>
+
+                    <div class="form-group" id="grup-email">
+                        <label for="email">E-posta</label>
+                        <input type="email" id="email" class="form-control" placeholder="ornek@domain.com">
+                        <span class="error-msg">Lütfen geçerli bir e-posta adresi girin.</span>
+                    </div>
+
+                    <div class="form-group" id="grup-konu">
+                        <label for="konu">Konu</label>
+                        <input type="text" id="konu" class="form-control" placeholder="Mesajınızın konusu">
+                        <span class="error-msg">Konu alanı boş bırakılamaz.</span>
+                    </div>
+
+                    <div class="form-group" id="grup-mesaj">
+                        <label for="mesaj">Mesaj</label>
+                        <textarea id="mesaj" class="form-control" placeholder="Mesajınızı buraya yazın..."></textarea>
+                        <span class="error-msg">Mesaj alanı boş bırakılamaz.</span>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Gönder</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 TeknoMarket. Tüm hakları saklıdır. Cyberpunk Teknoloji Üssü.</p>
+    </footer>
+
+    <script>
+        // Sepet Sayacını Güncelle
+        function sepetSayaciniGuncelle() {
+            const sepet = JSON.parse(localStorage.getItem('sepet')) || [];
+            const toplamAdet = sepet.reduce((toplam, item) => toplam + item.adet, 0);
+            document.getElementById('sepet-sayac').textContent = toplamAdet;
+        }
+
+        // Akordeon Mantığı
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const aktifOlan = document.querySelector('.accordion-item.active');
+                
+                if (aktifOlan && aktifOlan !== item) {
+                    aktifOlan.classList.remove('active');
+                    aktifOlan.querySelector('.accordion-header span:last-child').textContent = '+';
+                }
+
+                item.classList.toggle('active');
+                const islemSembol = item.classList.contains('active') ? '-' : '+';
+                header.querySelector('span:last-child').textContent = islemSembol;
+            });
+        });
+
+        // Form Doğrulama
+        const form = document.getElementById('iletisim-formu');
+        const basariKutusu = document.getElementById('basari-mesaji');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let hataVar = false;
+
+            const adSoyadInput = document.getElementById('adsoyad');
+            const emailInput = document.getElementById('email');
+            const konuInput = document.getElementById('konu');
+            const mesajInput = document.getElementById('mesaj');
+
+            // Ad Soyad Kontrolü
+            if (adSoyadInput.value.trim() === '') {
+                document.getElementById('grup-ad').classList.add('error');
+                hataVar = true;
+            } else {
+                document.getElementById('grup-ad').classList.remove('error');
+            }
+
+            // E-posta Regex Kontrolü
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput.value.trim())) {
+                document.getElementById('grup-email').classList.add('error');
+                hataVar = true;
+            } else {
+                document.getElementById('grup-email').classList.remove('error');
+            }
+
+            // Konu Kontrolü
+            if (konuInput.value.trim() === '') {
+                document.getElementById('grup-konu').classList.add('error');
+                hataVar = true;
+            } else {
+                document.getElementById('grup-konu').classList.remove('error');
+            }
+
+            // Mesaj Kontrolü
+            if (mesajInput.value.trim() === '') {
+                document.getElementById('grup-mesaj').classList.add('error');
+                hataVar = true;
+            } else {
+                document.getElementById('grup-mesaj').classList.remove('error');
+            }
+
+            if (!hataVar) {
+                basariKutusu.style.display = 'block';
+                form.reset();
+                setTimeout(() => {
+                    basariKutusu.style.display = 'none';
+                }, 5000);
+            } else {
+                basariKutusu.style.display = 'none';
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', sepetSayaciniGuncelle);
+    </script>
+<script src="app.js"></script>
+</body>
+</html>

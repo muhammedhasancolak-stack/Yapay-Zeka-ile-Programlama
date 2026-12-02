@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Detayı - TeknoMarket</title>
+    <style>
+        :root {
+            --bg-color: #0b0b16;
+            --card-bg: #13132b;
+            --text-color: #e2e8f0;
+            --accent-neon: #00f5d4;
+            --accent-pink: #f72585;
+            --accent-purple: #7209b7;
+            --border-color: #1f1f3d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        header {
+            background-color: rgba(19, 19, 43, 0.95);
+            border-bottom: 2px solid var(--accent-neon);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-neon);
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-neon);
+        }
+
+        .cart-icon {
+            position: relative;
+            background: var(--accent-purple);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        #sepet-sayac {
+            background: var(--accent-pink);
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Product Detail Layout */
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .product-image-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .product-big-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 350px;
+        }
+
+        .product-details-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .detail-category {
+            font-size: 0.9rem;
+            color: var(--accent-neon);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .detail-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-color);
+        }
+
+        .rating-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            color: #ffb703;
+        }
+
+        .rating-number {
+            color: var(--text-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .detail-price-box {
+            display: flex;
+            align-items: baseline;
+            gap: 15px;
+            margin: 0.5rem 0;
+        }
+
+        .detail-current-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-neon);
+        }
+
+        .detail-old-price {
+            font-size: 1.2rem;
+            color: #64748b;
+            text-decoration: line-through;
+        }
+
+        .detail-desc {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .features-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .features-list {
+            list-style-type: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .features-list li {
+            background: rgba(0, 245, 212, 0.05);
+            border-left: 3px solid var(--accent-neon);
+            padding: 6px 12px;
+            font-size: 0.9rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .stock-status {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Quantity & Add to Cart */
+        .purchase-box {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            align-items: center;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            padding: 0.8rem 1.2rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--border-color);
+        }
+
+        #adet-input {
+            width: 45px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 1rem;
+            font-weight: bold;
+            outline: none;
+        }
+
+        .btn-add-large {
+            flex: 1;
+            background: linear-gradient(45deg, var(--accent-pink), var(--accent-purple));
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(247, 37, 133, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+        }
+
+        .btn-add-large:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(247, 37, 133, 0.7);
+        }
+
+        .btn-add-large:disabled {
+            background: #475569;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-container {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+        }
+
+        .error-container h2 {
+            font-size: 2rem;
+            color: var(--accent-pink);
+            margin-bottom: 1rem;
+        }
+
+        .back-link {
+            color: var(--accent-neon);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 1rem;
+            border-bottom: 1px dashed var(--accent-neon);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">TeknoMarket</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="contact.html">İletişim</a></li>
+                <li>
+                    <a href="cart.html" class="cart-icon">
+                        <span>Sepet</span>
+                        <span id="sepet-sayac">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="main-container" id="detay-ana-alan">
+        <!-- İçerik Dinamik Yüklenecek -->
+    </div>
+
+    <footer>
+        <p>&copy; 2025 TeknoMarket. Tüm hakları saklıdır. Cyberpunk Teknoloji Üssü.</p>
+    </footer>
+
+    <script>
+        let guncelUrun = null;
+        let maksimumStok = 1;
+
+        // Sepet Sayacını Güncelle
+        function sepetSayaciniGuncelle() {
+            const sepet = JSON.parse(localStorage.getItem('sepet')) || [];
+            const toplamAdet = sepet.reduce((toplam, item) => toplam + item.adet, 0);
+            document.getElementById('sepet-sayac').textContent = toplamAdet;
+        }
+
+        // Adet Azalt / Artır
+        function adetDegistir(yon) {
+            const input = document.getElementById('adet-input');
+            let mevcutAdet = parseInt(input.value);
+
+            if (yon === 'azalt' && mevcutAdet > 1) {
+                input.value = mevcutAdet - 1;
+            } else if (yon === 'artir' && mevcutAdet < maksimumStok) {
+                input.value = mevcutAdet + 1;
+            }
+        }
+
+        // Sepete Ekle
+        function urunuSepeteEkle() {
+            if (!guncelUrun) return;
+            const adet = parseInt(document.getElementById('adet-input').value);
+
+            let sepet = JSON.parse(localStorage.getItem('sepet')) || [];
+            const mevcutIndex = sepet.findIndex(item => item.id === guncelUrun.id);
+
+            if (mevcutIndex > -1) {
+                const yeniToplamAdet = sepet[mevcutIndex].adet + adet;
+                if (yeniToplamAdet <= maksimumStok) {
+                    sepet[mevcutIndex].adet = yeniToplamAdet;
+                } else {
+                    alert('Stok limitini aştınız!');
+                    return;
+                }
+            } else {
+                sepet.push({ id: guncelUrun.id, adet: adet });
+            }
+
+            localStorage.setItem('sepet', JSON.stringify(sepet));
+            sepetSayaciniGuncelle();
+            alert(`${adet} adet ${guncelUrun.ad} sepete eklendi!`);
+        }
+
+        // Ürün Detayını Yükle
+        async function urunDetayiniGetir() {
+            const params = new URLSearchParams(window.location.search);
+            const urunId = parseInt(params.get('id'));
+            const anaAlan = document.getElementById('detay-ana-alan');
+
+            if (!urunId || isNaN(urunId)) {
+                anaAlan.innerHTML = `
+                    <div class="error-container">
+                        <h2>Geçersiz Ürün ID</h2>
+                        <p>Aradığınız sayfa bulunamadı veya geçersiz bir bağlantı kullandınız.</p>
+                        <a href="index.html" class="back-link">← Ana Sayfaya Dön</a>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const response = await fetch('products.json');
+                if (!response.ok) throw new Error('Veri okunamadı');
+                const urunler = await response.json();
+                
+                guncelUrun = urunler.find(u => u.id === urunId);
+
+                if (!guncelUrun) {
+                    anaAlan.innerHTML = `
+                        <div class="error-container">
+                            <h2>Ürün Bulunamadı</h2>
+                            <p>Aradığınız ürün mağazamızdan kaldırılmış veya hiç mevcut olmamış.</p>
+                            <a href="index.html" class="back-link">← Ana Sayfaya Dön</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                maksimumStok = guncelUrun.stok;
+                const indirimOrani = guncelUrun.eski_fiyat > guncelUrun.fiyat 
+                    ? Math.round(((guncelUrun.eski_fiyat - guncelUrun.fiyat) / guncelUrun.eski_fiyat) * 100) 
+                    : 0;
+
+                // Yıldız hesaplama (Örn: 4.8 için ★★★★★)
+                const doluYildiz = Math.round(guncelUrun.puan);
+                const yildizString = '★'.repeat(doluYildiz) + '☆'.repeat(5 - doluYildiz);
+
+                anaAlan.innerHTML = `
+                    <div class="product-detail-grid">
+                        <div class="product-image-container">
+                            ${indirimOrani > 0 ? `<span style="position:absolute; top:15px; right:15px; background:var(--accent-pink); color:white; padding:6px 12px; font-weight:bold; border-radius:6px; z-index:2;">%${indirimOrani} İndirim</span>` : ''}
+                            <img src="${guncelUrun.gorsel}" alt="${guncelUrun.ad}" class="product-big-img" onerror="this.src='https://placehold.co/600x400/1a1a2e/00f5d4?text=Urun'">
+                        </div>
+                        <div class="product-details-info">
+                            <span class="detail-category">${guncelUrun.kategori}</span>
+                            <h1 class="detail-title">${guncelUrun.ad}</h1>
+                            
+                            <div class="rating-container">
+                                <span>${yildizString}</span>
+                                <span class="rating-number">(${guncelUrun.puan} / 5.0)</span>
+                            </div>
+
+                            <div class="detail-price-box">
+                                <span class="detail-current-price">${guncelUrun.fiyat} TL</span>
+                                ${guncelUrun.eski_fiyat > guncelUrun.fiyat ? `<span class="detail-old-price">${guncelUrun.eski_fiyat} TL</span>` : ''}
+                            </div>
+
+                            <p class="detail-desc">${guncelUrun.kisa_aciklama}</p>
+
+                            <div>
+                                <h4 class="features-title">Teknik Özellikler:</h4>
+                                <ul class="features-list">
+                                    ${guncelUrun.ozellikler.map(ozel => `<li>${ozel}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="stock-status" style="color: ${guncelUrun.stok > 0 ? 'var(--accent-neon)' : 'var(--accent-pink)'};">
+                                ${guncelUrun.stok > 0 ? `Stok Durumu: ${guncelUrun.stok} adet kaldı` : 'Ürün Tükendi'}
+                            </div>
+
+                            <div class="purchase-box">
+                                <div class="quantity-selector">
+                                    <button class="qty-btn" onclick="adetDegistir('azalt')">-</button>
+                                    <input type="text" id="adet-input" value="1" readonly>
+                                    <button class="qty-btn" onclick="adetDegistir('artir')">+</button>
+                                </div>
+                                <button class="btn-add-large" onclick="urunuSepeteEkle()" ${guncelUrun.stok === 0 ? 'disabled' : ''}>
+                                    ${guncelUrun.stok > 0 ? 'Sepete Ekle' : 'Tükendi'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                sepetSayaciniGuncelle();
+
+            } catch (error) {
+                console.error('Detay yükleme hatası:', error);
+                anaAlan.innerHTML = `
+                    <div class="error-container">
+                        <h2>Veri Yükleme Hatası</h2>
+                        <p>Ürün bilgileri getirilirken bir sorun oluştu. Yerel sunucu kullandığınızdan emin olun.</p>
+                        <a href="index.html" class="back-link">← Ana Sayfaya Dön</a>
+                    </div>
+                `;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', urunDetayiniGetir);
+    </script>
+<script src="app.js"></script>
+</body>
+</html>

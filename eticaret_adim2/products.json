@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "ad": "Kablosuz Mekanik Klavye Pro",
+    "kategori": "Klavye",
+    "fiyat": 2450,
+    "eski_fiyat": 2900,
+    "stok": 14,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Kablosuz+Mekanik+Klavye+Pro",
+    "kisa_aciklama": "RGB aydinlatmali, hot-swappable red switch mekanik klavye.",
+    "ozellikler": [
+      "Bluetooth 5.3 & 2.4GHz",
+      "Aluminyum Kasa",
+      "4000 mAh Batarya"
+    ]
+  },
+  {
+    "id": 2,
+    "ad": "RGB Oyuncu Faresi",
+    "kategori": "Fare",
+    "fiyat": 1200,
+    "eski_fiyat": 1500,
+    "stok": 3,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=RGB+Oyuncu+Faresi",
+    "kisa_aciklama": "26000 DPI optik sensor, hafif ergonomik tasarim.",
+    "ozellikler": [
+      "26000 DPI",
+      "Ultra Hafif 59g",
+      "RGB Aydinlatma"
+    ]
+  },
+  {
+    "id": 3,
+    "ad": "UltraGenis 2K Monitor",
+    "kategori": "Monitor",
+    "fiyat": 7800,
+    "eski_fiyat": 8900,
+    "stok": 8,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=UltraGenis+2K+Monitor",
+    "kisa_aciklama": "180Hz yenileme hizi, 1ms tepki suresi IPS panel.",
+    "ozellikler": [
+      "2K QHD Cozunurluk",
+      "180Hz Yenileme",
+      "IPS Panel"
+    ]
+  },
+  {
+    "id": 4,
+    "ad": "7.1 Surround Kulaklik",
+    "kategori": "Kulaklik",
+    "fiyat": 1950,
+    "eski_fiyat": 2300,
+    "stok": 2,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=7.1+Surround+Kulaklik",
+    "kisa_aciklama": "Konforlu hafizali kulak yastiklari, gurultu engelleyici mikrofon.",
+    "ozellikler": [
+      "7.1 Surround Ses",
+      "RGB Efektler",
+      "Memory Foam"
+    ]
+  },
+  {
+    "id": 5,
+    "ad": "RGB Oyuncu Koltugu",
+    "kategori": "Mobilya",
+    "fiyat": 4500,
+    "eski_fiyat": 5200,
+    "stok": 5,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=RGB+Oyuncu+Koltugu",
+    "kisa_aciklama": "Ergonomik tasarim, 4D hareketli kollar ve masaj ozelligi.",
+    "ozellikler": [
+      "4D Kolcak",
+      "Masaj Destegi",
+      "Yuksek Yogunluklu Sunger"
+    ]
+  },
+  {
+    "id": 6,
+    "ad": "Mekanik TKL Klavye",
+    "kategori": "Klavye",
+    "fiyat": 1850,
+    "eski_fiyat": 2100,
+    "stok": 22,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Mekanik+TKL+Klavye",
+    "kisa_aciklama": "Kompakt tasarim, blue switch mekanik tuslar.",
+    "ozellikler": [
+      "TKL Kompakt",
+      "Blue Switch",
+      "USB-C Kablo"
+    ]
+  },
+  {
+    "id": 7,
+    "ad": "Kablosuz Sessiz Fare",
+    "kategori": "Fare",
+    "fiyat": 650,
+    "eski_fiyat": 800,
+    "stok": 15,
+    "puan": 4.2,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Kablosuz+Sessiz+Fare",
+    "kisa_aciklama": "Sessiz tiklama mekanizmasi, uzun pil omru.",
+    "ozellikler": [
+      "Sessiz Tuslar",
+      "Ergonomik",
+      "Uzun Pil Omru"
+    ]
+  },
+  {
+    "id": 8,
+    "ad": "4K OLED Oyuncu Monitoru",
+    "kategori": "Monitor",
+    "fiyat": 18500,
+    "eski_fiyat": 21000,
+    "stok": 4,
+    "puan": 5.0,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=4K+OLED+Oyuncu+Monitoru",
+    "kisa_aciklama": "Gercek siyahlar, 240Hz hiz tutkunu OLED panel.",
+    "ozellikler": [
+      "4K Cozunurluk",
+      "240Hz Hz",
+      "OLED Panel"
+    ]
+  },
+  {
+    "id": 9,
+    "ad": "Bluetooth Studio Kulaklik",
+    "kategori": "Kulaklik",
+    "fiyat": 3100,
+    "eski_fiyat": 3500,
+    "stok": 10,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Bluetooth+Studio+Kulaklik",
+    "kisa_aciklama": "Aktif gurultu engelleme (ANC) ve yuksek ses kalitesi.",
+    "ozellikler": [
+      "ANC Destegi",
+      "Hi-Res Audio",
+      "50 Saat Pil"
+    ]
+  },
+  {
+    "id": 10,
+    "ad": "Mesh Oyuncu Masasi",
+    "kategori": "Mobilya",
+    "fiyat": 3400,
+    "eski_fiyat": 3900,
+    "stok": 6,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Mesh+Oyuncu+Masasi",
+    "kisa_aciklama": "Kablo yonetim kanallari ve karbon fiber kaplama yuzey.",
+    "ozellikler": [
+      "Karbon Kaplama",
+      "Kablo Kanalı",
+      "RGB Kenar Led"
+    ]
+  },
+  {
+    "id": 11,
+    "ad": "Low Profile Ofis Klavyesi",
+    "kategori": "Klavye",
+    "fiyat": 1400,
+    "eski_fiyat": 1600,
+    "stok": 18,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Low+Profile+Ofis+Klavyesi",
+    "kisa_aciklama": "Ince tasarim, coklu cihaz baglanti destegi.",
+    "ozellikler": [
+      "Ince Profil",
+      "Multi-Device",
+      "Sessiz Tuslar"
+    ]
+  },
+  {
+    "id": 12,
+    "ad": "Dikey Ergonomik Fare",
+    "kategori": "Fare",
+    "fiyat": 950,
+    "eski_fiyat": 1100,
+    "stok": 12,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Dikey+Ergonomik+Fare",
+    "kisa_aciklama": "Bilek agrilarini onleyen dikey tasarim.",
+    "ozellikler": [
+      "Ergonomik Dikey",
+      "Ayarlanabilir DPI",
+      "Kablosuz"
+    ]
+  },
+  {
+    "id": 13,
+    "ad": "Kavisli 144Hz Monitor",
+    "kategori": "Monitor",
+    "fiyat": 5200,
+    "eski_fiyat": 5900,
+    "stok": 9,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Kavisli+144Hz+Monitor",
+    "kisa_aciklama": "1500R kavis yaricapi ile surukleyici deneyim.",
+    "ozellikler": [
+      "1500R Kavis",
+      "144Hz",
+      "1ms MPRT"
+    ]
+  },
+  {
+    "id": 14,
+    "ad": "Kablolu Studio Kulaklik",
+    "kategori": "Kulaklik",
+    "fiyat": 1600,
+    "eski_fiyat": 1900,
+    "stok": 14,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Kablolu+Studio+Kulaklik",
+    "kisa_aciklama": "Studiolar ve odyofiller icin dengeli ses profili.",
+    "ozellikler": [
+      "Studi Kalitesi",
+      "Degistirilebilir Kablo",
+      "Rahat Pedler"
+    ]
+  },
+  {
+    "id": 15,
+    "ad": "L Tipi Oyuncu Masasi",
+    "kategori": "Mobilya",
+    "fiyat": 5100,
+    "eski_fiyat": 5800,
+    "stok": 3,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=L+Tipi+Oyuncu+Masasi",
+    "kisa_aciklama": "Genis calisma alani saglayan L kose tasarim.",
+    "ozellikler": [
+      "L Kose Tasarim",
+      "Saglam Celik Govde",
+      "Genis Yuzey"
+    ]
+  },
+  {
+    "id": 16,
+    "ad": "Membran Oyuncu Klavyesi",
+    "kategori": "Klavye",
+    "fiyat": 750,
+    "eski_fiyat": 900,
+    "stok": 25,
+    "puan": 4.1,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Membran+Oyuncu+Klavyesi",
+    "kisa_aciklama": "Sessiz tuslar ve cok renkli arka aydinlatma.",
+    "ozellikler": [
+      "Membran Tuslar",
+      "RGB Isik",
+      "Anti-Ghosting"
+    ]
+  },
+  {
+    "id": 17,
+    "ad": "Macro Tuglu Fare",
+    "kategori": "Fare",
+    "fiyat": 1450,
+    "eski_fiyat": 1700,
+    "stok": 7,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Macro+Tuglu+Fare",
+    "kisa_aciklama": "MMO oyunlari icin uzerinde 12 programlanabilir tus.",
+    "ozellikler": [
+      "12 Makro Tus",
+      "Yuksek Hassasiyet",
+      "Ergonomik Tutus"
+    ]
+  },
+  {
+    "id": 18,
+    "ad": "Tasinarabilir USB Monitor",
+    "kategori": "Monitor",
+    "fiyat": 4200,
+    "eski_fiyat": 4800,
+    "stok": 11,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Tasinarabilir+USB+Monitor",
+    "kisa_aciklama": "15.6 inc IPS panel, Type-C ile tek kablo baglanti.",
+    "ozellikler": [
+      "15.6 inc IPS",
+      "Type-C Baglanti",
+      "Ince Tasarim"
+    ]
+  },
+  {
+    "id": 19,
+    "ad": "TWS Kulak Ici Kulaklik",
+    "kategori": "Kulaklik",
+    "fiyat": 1250,
+    "eski_fiyat": 1500,
+    "stok": 30,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=TWS+Kulak+Ici+Kulaklik",
+    "kisa_aciklama": "Dusuk gecikme modu ile mobil oyuncular icin ideal.",
+    "ozellikler": [
+      "Dusuk Gecikme",
+      "Dokunmatik Kontrol",
+      "Sarj Kutusu"
+    ]
+  },
+  {
+    "id": 20,
+    "ad": "Calisma Koltugu",
+    "kategori": "Mobilya",
+    "fiyat": 2900,
+    "eski_fiyat": 3400,
+    "stok": 10,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Calisma+Koltugu",
+    "kisa_aciklama": "Nefes alabilen file sirt destegi ve bel ayari.",
+    "ozellikler": [
+      "File Sirt",
+      "Bel Destegi",
+      "Yukseklik Ayari"
+    ]
+  },
+  {
+    "id": 21,
+    "ad": "Custom Oyuncu Klavyesi",
+    "kategori": "Klavye",
+    "fiyat": 3800,
+    "eski_fiyat": 4500,
+    "stok": 4,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Custom+Oyuncu+Klavyesi",
+    "kisa_aciklama": "Contaci montaj, ust duzey akustik yalitimi.",
+    "ozellikler": [
+      "Gasket Mount",
+      "Lubed Switches",
+      "PBT Keycaps"
+    ]
+  },
+  {
+    "id": 22,
+    "ad": "Ultralight Espor Fare",
+    "kategori": "Fare",
+    "fiyat": 2100,
+    "eski_fiyat": 2500,
+    "stok": 8,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Ultralight+Espor+Fare",
+    "kisa_aciklama": "Bal petegi tasarimi ile sadece 48 gram agirlik.",
+    "ozellikler": [
+      "48g Agirlik",
+      "PixArt Sensor",
+      "Orgu Kablo"
+    ]
+  },
+  {
+    "id": 23,
+    "ad": "32 inc 4K Monitor",
+    "kategori": "Monitor",
+    "fiyat": 12500,
+    "eski_fiyat": 14000,
+    "stok": 5,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=32+inc+4K+Monitor",
+    "kisa_aciklama": "Profesyonel tasarimcilar ve oyuncular icin dev ekran.",
+    "ozellikler": [
+      "32 inc 4K",
+      "HDR600",
+      "Adobe RGB %99"
+    ]
+  },
+  {
+    "id": 24,
+    "ad": "Kemik Iletimli Kulaklik",
+    "kategori": "Kulaklik",
+    "fiyat": 2300,
+    "eski_fiyat": 2700,
+    "stok": 13,
+    "puan": 4.2,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Kemik+Iletimli+Kulaklik",
+    "kisa_aciklama": "Kulak ici kapatmadan guvenli muzik deneyimi.",
+    "ozellikler": [
+      "Kemik Iletimi",
+      "Suya Dayanikli",
+      "Ergonomik"
+    ]
+  },
+  {
+    "id": 25,
+    "ad": "Yukseklik Ayarli Masa",
+    "kategori": "Mobilya",
+    "fiyat": 7200,
+    "eski_fiyat": 8500,
+    "stok": 2,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Yukseklik+Ayarli+Masa",
+    "kisa_aciklama": "Motorlu mekanizma ile oturarak veya ayakta calisin.",
+    "ozellikler": [
+      "Motorlu Ayar",
+      "Hafiza Fonksiyonu",
+      "Celik Govde"
+    ]
+  },
+  {
+    "id": 26,
+    "ad": "NumPad Harici Klavye",
+    "kategori": "Klavye",
+    "fiyat": 950,
+    "eski_fiyat": 1200,
+    "stok": 16,
+    "puan": 4.1,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=NumPad+Harici+Klavye",
+    "kisa_aciklama": "Hizli veri girisi icin kablosuz sayisal tus takimi.",
+    "ozellikler": [
+      "Kablosuz",
+      "Ince Tasarim",
+      "Uzun Pil"
+    ]
+  },
+  {
+    "id": 27,
+    "ad": "Simetrik Oyuncu Faresi",
+    "kategori": "Fare",
+    "fiyat": 1150,
+    "eski_fiyat": 1400,
+    "stok": 19,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Simetrik+Oyuncu+Faresi",
+    "kisa_aciklama": "Sol ve sag el kullanimina uygun simetrik yapi.",
+    "ozellikler": [
+      "Simetrik Govde",
+      "Optik Switch",
+      "RGB Logo"
+    ]
+  },
+  {
+    "id": 28,
+    "ad": "24 inc 75Hz Monitor",
+    "kategori": "Monitor",
+    "fiyat": 2600,
+    "eski_fiyat": 3100,
+    "stok": 15,
+    "puan": 4.2,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=24+inc+75Hz+Monitor",
+    "kisa_aciklama": "Gunluk kullanim ve baslangic duzeyi oyunlar icin ideal.",
+    "ozellikler": [
+      "Full HD",
+      "75Hz",
+      "Flicker-Free"
+    ]
+  },
+  {
+    "id": 29,
+    "ad": "Kafa Ustu Bluetooth Kulaklik",
+    "kategori": "Kulaklik",
+    "fiyat": 1750,
+    "eski_fiyat": 2100,
+    "stok": 21,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Kafa+Ustu+Bluetooth+Kulaklik",
+    "kisa_aciklama": "Derin bas performans ve uzun pil omru.",
+    "ozellikler": [
+      "Derin Bas",
+      "Katlanabilir",
+      "40 Saat Pil"
+    ]
+  },
+  {
+    "id": 30,
+    "ad": "Ahsap Calisma Masasi",
+    "kategori": "Mobilya",
+    "fiyat": 2800,
+    "eski_fiyat": 3300,
+    "stok": 12,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Ahsap+Calisma+Masasi",
+    "kisa_aciklama": "Dogal ahsap gorunumlu genis tabla ve saglam ayaklar.",
+    "ozellikler": [
+      "Dogal Ahsap",
+      "Kolay Kurulum",
+      "Dayanikli Ayak"
+    ]
+  },
+  {
+    "id": 31,
+    "ad": "Optik Switch Mekanik Klavye",
+    "kategori": "Klavye",
+    "fiyat": 2900,
+    "eski_fiyat": 3400,
+    "stok": 7,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Optik+Switch+Mekanik+Klavye",
+    "kisa_aciklama": "Isik hizinda calisan optik mekanik tuslar.",
+    "ozellikler": [
+      "Optik Switch",
+      "Suya Dayanikli",
+      "Bilesk Destegi"
+    ]
+  },
+  {
+    "id": 32,
+    "ad": "Kablosuz Trackball Fare",
+    "kategori": "Fare",
+    "fiyat": 1650,
+    "eski_fiyat": 1900,
+    "stok": 9,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Kablosuz+Trackball+Fare",
+    "kisa_aciklama": "Bilegi hareket ettirmeden hassas top ile kontrol.",
+    "ozellikler": [
+      "Trackball",
+      "Ergonomik",
+      "Cift Baglanti"
+    ]
+  },
+  {
+    "id": 33,
+    "ad": "27 inc 240Hz Monitor",
+    "kategori": "Monitor",
+    "fiyat": 8900,
+    "eski_fiyat": 10200,
+    "stok": 6,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=27+inc+240Hz+Monitor",
+    "kisa_aciklama": "Rekabetci espor oyunculari icin 240Hz hiz siniri.",
+    "ozellikler": [
+      "27 inc IPS",
+      "240Hz",
+      "0.5ms Suresi"
+    ]
+  },
+  {
+    "id": 34,
+    "ad": "Aktif Gurultu Engelleme Kulaklik",
+    "kategori": "Kulaklik",
+    "fiyat": 3900,
+    "eski_fiyat": 4500,
+    "stok": 8,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Aktif+Gurultu+Engelleme+Kulaklik",
+    "kisa_aciklama": "Disaridan gelen sesleri tamamen izole eden ANC.",
+    "ozellikler": [
+      "Hybrid ANC",
+      "Hi-Res Sound",
+      "Kablosuz"
+    ]
+  },
+  {
+    "id": 35,
+    "ad": "Yonetici Koltugu",
+    "kategori": "Mobilya",
+    "fiyat": 4200,
+    "eski_fiyat": 4900,
+    "stok": 11,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Yonetici+Koltugu",
+    "kisa_aciklama": "Deri kaplama luks yonetici ve calisma koltugu.",
+    "ozellikler": [
+      "Luks Deri",
+      "Yatabilir Sirt",
+      "Krom Ayak"
+    ]
+  },
+  {
+    "id": 36,
+    "ad": "60 Prozent Mini Klavye",
+    "kategori": "Klavye",
+    "fiyat": 1600,
+    "eski_fiyat": 1900,
+    "stok": 17,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=60+Prozent+Mini+Klavye",
+    "kisa_aciklama": "Masaustunde yer acan %60 kompakt boyut.",
+    "ozellikler": [
+      "%60 Kompakt",
+      "RGB Isik",
+      "Type-C"
+    ]
+  },
+  {
+    "id": 37,
+    "ad": "Bluetooth Dikey Fare",
+    "kategori": "Fare",
+    "fiyat": 1100,
+    "eski_fiyat": 1350,
+    "stok": 14,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Bluetooth+Dikey+Fare",
+    "kisa_aciklama": "Bluetooth ile kablosuz dikey ergonomi.",
+    "ozellikler": [
+      "Bluetooth 5.0",
+      "Dikey Form",
+      "Sarj Edilebilir"
+    ]
+  },
+  {
+    "id": 38,
+    "ad": "34 inc UltraGenis Monitor",
+    "kategori": "Monitor",
+    "fiyat": 11000,
+    "eski_fiyat": 12800,
+    "stok": 4,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=34+inc+UltraGenis+Monitor",
+    "kisa_aciklama": "21:9 oraninda sinematik goruntu ve genis calisma alani.",
+    "ozellikler": [
+      "34 inc 21:9",
+      "144Hz",
+      "Kavisli Ekran"
+    ]
+  },
+  {
+    "id": 39,
+    "ad": "RGB Oyuncu Kulakligi",
+    "kategori": "Kulaklik",
+    "fiyat": 1450,
+    "eski_fiyat": 1700,
+    "stok": 19,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=RGB+Oyuncu+Kulakligi",
+    "kisa_aciklama": "Canli RGB renk gecisleri ve guclu bas.",
+    "ozellikler": [
+      "RGB Efekt",
+      "50mm Surucu",
+      "Esnek Mikrofon"
+    ]
+  },
+  {
+    "id": 40,
+    "ad": "Kitaplikli Calisma Masasi",
+    "kategori": "Mobilya",
+    "fiyat": 3100,
+    "eski_fiyat": 3600,
+    "stok": 7,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Kitaplikli+Calisma+Masasi",
+    "kisa_aciklama": "Entegre raflari ile depolama alani sunan tasarim.",
+    "ozellikler": [
+      "Entegre Raf",
+      "Genis Tabla",
+      "Saglam Govde"
+    ]
+  },
+  {
+    "id": 41,
+    "ad": "Ergonomik Sayisal Klavye",
+    "kategori": "Klavye",
+    "fiyat": 850,
+    "eski_fiyat": 1000,
+    "stok": 20,
+    "puan": 4.2,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Ergonomik+Sayisal+Klavye",
+    "kisa_aciklama": "Excel ve muhasebe islemleri icin ozel tasarim.",
+    "ozellikler": [
+      "Sayisal Tus",
+      "Kablosuz",
+      "Ergonomik"
+    ]
+  },
+  {
+    "id": 42,
+    "ad": "Precision Oyuncu Faresi",
+    "kategori": "Fare",
+    "fiyat": 1800,
+    "eski_fiyat": 2100,
+    "stok": 13,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Precision+Oyuncu+Faresi",
+    "kisa_aciklama": "Yuksek hassasiyetli sensor ve ayarlanabilir agirlik.",
+    "ozellikler": [
+      "Agirlik Sistemi",
+      "PixArt Sensor",
+      "Omron Tuslar"
+    ]
+  },
+  {
+    "id": 43,
+    "ad": "Dokunmatik Tasinabilir Monitor",
+    "kategori": "Monitor",
+    "fiyat": 5500,
+    "eski_fiyat": 6300,
+    "stok": 8,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Dokunmatik+Tasinabilir+Monitor",
+    "kisa_aciklama": "10 nokta dokunmatik hassasiyetine sahip ekran.",
+    "ozellikler": [
+      "Dokunmatik Ekran",
+      "Full HD",
+      "IPS Panel"
+    ]
+  },
+  {
+    "id": 44,
+    "ad": "Yayinci Kulakligi",
+    "kategori": "Kulaklik",
+    "fiyat": 2600,
+    "eski_fiyat": 3000,
+    "stok": 10,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Yayinci+Kulakligi",
+    "kisa_aciklama": "Studi kalitesinde mikrofon ve kristal netliginde ses.",
+    "ozellikler": [
+      "Pro Mikrofon",
+      "Konforlu Tasarim",
+      "Ses Kontrol"
+    ]
+  },
+  {
+    "id": 45,
+    "ad": "Oyuncu Sehpa Seti",
+    "kategori": "Mobilya",
+    "fiyat": 1900,
+    "eski_fiyat": 2300,
+    "stok": 15,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Oyuncu+Sehpa+Seti",
+    "kisa_aciklama": "Konsol ve ekipmanlariniz icin duzenleyici sehpa.",
+    "ozellikler": [
+      "Metal Ayak",
+      "Dayanikli Yuzey",
+      "Modern Stil"
+    ]
+  },
+  {
+    "id": 46,
+    "ad": "Retro Mekanik Klavye",
+    "kategori": "Klavye",
+    "fiyat": 2200,
+    "eski_fiyat": 2600,
+    "stok": 11,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Retro+Mekanik+Klavye",
+    "kisa_aciklama": "Daktilo esintili yuvarlak tus basliklari.",
+    "ozellikler": [
+      "Retro Tasarim",
+      "Yuvarlak Tus",
+      "Bluetooth"
+    ]
+  },
+  {
+    "id": 47,
+    "ad": "Mini Kablosuz Fare",
+    "kategori": "Fare",
+    "fiyat": 550,
+    "eski_fiyat": 700,
+    "stok": 28,
+    "puan": 4.1,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Mini+Kablosuz+Fare",
+    "kisa_aciklama": "Seyahatler icin ideal mini tasinabilir boyut.",
+    "ozellikler": [
+      "Mini Boyut",
+      "Nano Alici",
+      "Pil Tasarrufu"
+    ]
+  },
+  {
+    "id": 48,
+    "ad": "2K 165Hz IPS Monitor",
+    "kategori": "Monitor",
+    "fiyat": 6900,
+    "eski_fiyat": 7800,
+    "stok": 9,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=2K+165Hz+IPS+Monitor",
+    "kisa_aciklama": "Oyuncular icin mukemmel fiyat/performans 2K ekran.",
+    "ozellikler": [
+      "2K Cozunurluk",
+      "165Hz",
+      "HDR10"
+    ]
+  },
+  {
+    "id": 49,
+    "ad": "Sporcu Kulak Ici Kulaklik",
+    "kategori": "Kulaklik",
+    "fiyat": 950,
+    "eski_fiyat": 1200,
+    "stok": 22,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Sporcu+Kulak+Ici+Kulaklik",
+    "kisa_aciklama": "Kulak arkasi kancasi ile dusmeyen sporcu kulakligi.",
+    "ozellikler": [
+      "Kulak Kancasi",
+      "IPX5 Suya Direnc",
+      "Guclu Bas"
+    ]
+  },
+  {
+    "id": 50,
+    "ad": "Kose Calisma Masasi",
+    "kategori": "Mobilya",
+    "fiyat": 3600,
+    "eski_fiyat": 4200,
+    "stok": 5,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Kose+Calisma+Masasi",
+    "kisa_aciklama": "Odalarin koselerine tam uyum saglayan ergonomik masa.",
+    "ozellikler": [
+      "Kose Tasarim",
+      "Geniş Tabla",
+      "Saglam Metal"
+    ]
+  }
+]
