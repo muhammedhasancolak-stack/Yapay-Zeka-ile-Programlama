@@ -1,0 +1,40 @@
+[2026-12-07 13:59:26]
+Soru: Zorunlu staj süresi kaç iş günüdür?
+Kaynaklar: Parça 1 (puan 4), Parça 7 (puan 3), Parça 8 (puan 2)
+Cevap: Önlisans öğrencilerinin zorunlu staj süresi toplam 30 iş günüdür [Parça 1].
+------------------------------------------------------------
+[2026-12-07 13:59:33]
+Soru: Staj başvuru formu ne zaman teslim edilmelidir?
+Kaynaklar: Parça 4 (puan 4), Parça 6 (puan 3), Parça 11 (puan 2)
+Cevap: Staj başvuru formu, staj başlangıç tarihinden en az 15 gün önce bölüm staj komisyonuna teslim edilmelidir [Parça 4].
+------------------------------------------------------------
+[2026-12-07 13:59:37]
+Soru: Staj defteri nereye ve ne zaman teslim edilir?
+Kaynaklar: Parça 11 (puan 2), Parça 13 (puan 2), Parça 4 (puan 1)
+Cevap: Staj defteri, staj bitiminden sonraki ilk 2 hafta içinde bölüm sekreterliğine elden teslim edilmelidir [Parça 11].
+------------------------------------------------------------
+[2026-12-07 13:59:41]
+Soru: Sağlık raporu alan öğrenci ne yapmalıdır?
+Kaynaklar: Parça 8 (puan 3), Parça 2 (puan 1)
+Cevap: Sağlık raporu alan öğrenci, raporunu en geç 2 iş günü içinde hem staj yerine hem de bölüm staj komisyonuna bildirmelidir [Parça 8]. Raporlu günler staj süresinden sayılmaz ve telafi edilmelidir [Parça 8].
+------------------------------------------------------------
+[2026-12-07 13:59:45]
+Soru: Stajdan muaf olmak için ne gerekir?
+Kaynaklar: Parça 16 (puan 2), Parça 13 (puan 1)
+Cevap: Stajdan muaf olmak için bölümle ilgili bir alanda en az 6 ay sigortalı olarak çalıştığını belgelemek ve staj komisyonuna dilekçe vermek gerekir [Parça 16].
+------------------------------------------------------------
+[2026-12-07 13:59:56]
+Soru: Stajyerlere maaş ödeniyor mu?
+Kaynaklar: Parça 6 (puan 1), Parça 9 (puan 1), Parça 15 (puan 1)
+Cevap: Bu bilgi kurum belgesinde bulunmamaktadır.
+------------------------------------------------------------
+[2026-12-07 14:00:02]
+Soru: Staj yerinde yemek verilir mi?
+Kaynaklar: Parça 15 (puan 2), Parça 5 (puan 1), Parça 8 (puan 1)
+Cevap: Bu bilgi kurum belgesinde bulunmamaktadır.
+------------------------------------------------------------
+[2026-12-07 14:00:16]
+Soru: Yurt dışında staj yapılabilir mi?
+Kaynaklar: Parça 1 (puan 1), Parça 2 (puan 1), Parça 6 (puan 1)
+Cevap: Bu bilgi kurum belgesinde bulunmamaktadır.
+------------------------------------------------------------
