@@ -173,6 +173,7 @@ namespace AracKiralama
             secilenArac = null;
             txtSecilenAracId.Clear();
             lblSecilenAracBilgi.Text = "Listeden bir araç seçiniz.";
+            lblSecilenAracBilgi.ForeColor = Color.DimGray;
             txtMusteri.Clear();
             txtTelefon.Clear();
             dtpBaslangic.Value = DateTime.Today;

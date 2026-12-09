@@ -341,10 +341,11 @@
             //
             // lblSecilenAracBilgi
             //
+            lblSecilenAracBilgi.Font = new Font("Segoe UI", 8.5F);
             lblSecilenAracBilgi.ForeColor = Color.DimGray;
-            lblSecilenAracBilgi.Location = new Point(15, 54);
+            lblSecilenAracBilgi.Location = new Point(15, 52);
             lblSecilenAracBilgi.Name = "lblSecilenAracBilgi";
-            lblSecilenAracBilgi.Size = new Size(365, 44);
+            lblSecilenAracBilgi.Size = new Size(365, 48);
             lblSecilenAracBilgi.Text = "Listeden bir araç seçiniz.";
             //
             // lblMusteri
