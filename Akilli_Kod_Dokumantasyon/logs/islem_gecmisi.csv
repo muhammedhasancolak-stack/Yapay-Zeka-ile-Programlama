@@ -1,0 +1,6 @@
+﻿zaman,dosya_adi,dil,durum,sure_sn,aciklama
+2026-12-23 18:20:25,uygunsuz/bos.py,-,ATLANDI,0.00,Dosya boş
+2026-12-23 18:20:25,uygunsuz/notlar.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 18:20:25,olmayan/dosya.py,-,BASARISIZ,0.00,Yol bulunamadı: olmayan/dosya.py
+2026-12-23 18:20:26,README.md,Markdown,DOGRULAMA,0.00,Kalite 70/100
+2026-12-23 18:20:27,BankaHesabi.java,Java,BASARISIZ,0.30,Kimlik doğrulama hatası: API anahtarını kontrol edin.

@@ -92,6 +92,9 @@ class UygulamaTesti(unittest.TestCase):
             mock.patch.object(config, "LOG_KLASORU", self.log),
             mock.patch.object(main, "son_calisma", None),
             mock.patch.dict(os.environ, {
+                # Bilgisayarda tanımlı gerçek anahtarlar testlerde kullanılmasın.
+                "GEMINI_API_KEY": "",
+                "GOOGLE_API_KEY": "",
                 "OPENAI_API_KEY": ANAHTAR,
                 "OPENAI_BASE_URL": f"http://127.0.0.1:{sunucu.server_port}/v1",
                 "NO_PROXY": "127.0.0.1",
@@ -241,6 +244,17 @@ class UygulamaTesti(unittest.TestCase):
             self.assertIn("tanımlı değil", self.calistir("1", yol, "e"))
         self.assertEqual(belge.read_text(encoding="utf-8"), "eski")
         self.assertNotIn(ANAHTAR, (self.log / "islem_gecmisi.csv").read_text(encoding="utf-8"))
+
+    def test_gemini_secilir_ve_gecersiz_anahtar_anlasilir(self):
+        yol = str(self.dosya("a.py"))
+        adres = os.environ["OPENAI_BASE_URL"]
+        with mock.patch.object(config, "GEMINI_ADRESI", adres), mock.patch.dict(
+            os.environ, {"GEMINI_API_KEY": ANAHTAR, "GEMINI_MODEL": "gemini-deneme", "OPENAI_BASE_URL": ""}
+        ):
+            self.assertIn("gemini-deneme (Gemini)", self.calistir("1", yol, "e"))
+            self.assertEqual(SahteApi.istekler[0]["model"], "gemini-deneme")
+            self.api(lambda _: 400)
+            self.assertIn("Kimlik doğrulama", self.calistir("1", yol, "e"))
 
     def test_bir_dosya_basarisizsa_digerleri_surer(self):
         for ad in ("src/a.py", "src/b.py"):

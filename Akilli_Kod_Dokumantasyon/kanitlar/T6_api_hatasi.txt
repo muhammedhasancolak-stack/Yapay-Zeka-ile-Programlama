@@ -1,0 +1,40 @@
+
+=== Akıllı Kod Dokümantasyon Sistemi ===
+1 - Tek kaynak dosyadan dokümantasyon üret
+2 - Klasördeki kaynak dosyaları analiz et
+3 - Son oluşturulan belgeyi doğrula
+4 - İşlem geçmişini görüntüle
+0 - Çıkış
+Seçiminiz: 1
+Dosya yolu: ornekler/src/BankaHesabi.java
+
+API'ye gönderilecek dosyalar:
+  BankaHesabi.java | Java | 34 satır | 849 karakter
+Model: gemini-flash-latest (Gemini)
+Bu kodları paylaşma izniniz var ve gizli bilgi içermiyorlar mı? (e/h): e
+[HATA] BankaHesabi.java | Kimlik doğrulama hatası: API anahtarını kontrol edin.
+Hiçbir dosya analiz edilemedi; mevcut belgeler korunuyor.
+Sonuç: 0 başarılı, 0 atlanan, 1 başarısız
+
+=== Akıllı Kod Dokümantasyon Sistemi ===
+1 - Tek kaynak dosyadan dokümantasyon üret
+2 - Klasördeki kaynak dosyaları analiz et
+3 - Son oluşturulan belgeyi doğrula
+4 - İşlem geçmişini görüntüle
+0 - Çıkış
+Seçiminiz: 4
+Son 5 kayıt:
+2026-12-23 18:20:25 | ATLANDI   | uygunsuz/bos.py | - | 0.00 sn | Dosya boş
+2026-12-23 18:20:25 | ATLANDI   | uygunsuz/notlar.txt | - | 0.00 sn | Desteklenmeyen uzantı
+2026-12-23 18:20:25 | BASARISIZ | olmayan/dosya.py | - | 0.00 sn | Yol bulunamadı: olmayan/dosya.py
+2026-12-23 18:20:26 | DOGRULAMA | README.md | Markdown | 0.00 sn | Kalite 70/100
+2026-12-23 18:20:27 | BASARISIZ | BankaHesabi.java | Java | 0.30 sn | Kimlik doğrulama hatası: API anahtarını kontrol edin.
+
+=== Akıllı Kod Dokümantasyon Sistemi ===
+1 - Tek kaynak dosyadan dokümantasyon üret
+2 - Klasördeki kaynak dosyaları analiz et
+3 - Son oluşturulan belgeyi doğrula
+4 - İşlem geçmişini görüntüle
+0 - Çıkış
+Seçiminiz: 0
+Çıkış yapıldı.

@@ -1,0 +1,22 @@
+
+=== Akıllı Kod Dokümantasyon Sistemi ===
+1 - Tek kaynak dosyadan dokümantasyon üret
+2 - Klasördeki kaynak dosyaları analiz et
+3 - Son oluşturulan belgeyi doğrula
+4 - İşlem geçmişini görüntüle
+0 - Çıkış
+Seçiminiz: 2
+Klasör yolu: ornekler/uygunsuz
+[ATLANDI] uygunsuz/bos.py | Dosya boş
+[ATLANDI] uygunsuz/notlar.txt | Desteklenmeyen uzantı
+Analiz edilecek uygun dosya yok.
+Sonuç: 0 başarılı, 2 atlanan, 0 başarısız
+
+=== Akıllı Kod Dokümantasyon Sistemi ===
+1 - Tek kaynak dosyadan dokümantasyon üret
+2 - Klasördeki kaynak dosyaları analiz et
+3 - Son oluşturulan belgeyi doğrula
+4 - İşlem geçmişini görüntüle
+0 - Çıkış
+Seçiminiz: 0
+Çıkış yapıldı.

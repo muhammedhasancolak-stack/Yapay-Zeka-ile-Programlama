@@ -115,7 +115,9 @@ def belgele(yollar: list[tuple[Path, str]], proje_adi: str, klasor_modu: bool) -
     print("\nAPI'ye gönderilecek dosyalar:")
     for k in kaynaklar:
         print(f"  {k.ad} | {k.dil} | {k.satir_sayisi} satır | {k.karakter_sayisi} karakter")
-    print(f"Model: {config.model_adi()}")
+    saglayici = config.saglayici()
+    if saglayici:
+        print(f"Model: {saglayici.model} ({saglayici.ad})")
     if not onay_al("Bu kodları paylaşma izniniz var ve gizli bilgi içermiyorlar mı?"):
         print("İşlem iptal edildi; hiçbir şey gönderilmedi.")
         return

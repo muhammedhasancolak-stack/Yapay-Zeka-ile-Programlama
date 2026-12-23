@@ -1,0 +1,19 @@
+
+=== Akıllı Kod Dokümantasyon Sistemi ===
+1 - Tek kaynak dosyadan dokümantasyon üret
+2 - Klasördeki kaynak dosyaları analiz et
+3 - Son oluşturulan belgeyi doğrula
+4 - İşlem geçmişini görüntüle
+0 - Çıkış
+Seçiminiz: 1
+Dosya yolu: olmayan/dosya.py
+[HATA] Yol bulunamadı: olmayan/dosya.py
+
+=== Akıllı Kod Dokümantasyon Sistemi ===
+1 - Tek kaynak dosyadan dokümantasyon üret
+2 - Klasördeki kaynak dosyaları analiz et
+3 - Son oluşturulan belgeyi doğrula
+4 - İşlem geçmişini görüntüle
+0 - Çıkış
+Seçiminiz: 0
+Çıkış yapıldı.

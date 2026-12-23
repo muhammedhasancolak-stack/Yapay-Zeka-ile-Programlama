@@ -1,4 +1,4 @@
-"""OpenAI API ile kod analizi ve README metni üretimi (TODO 03 ve 04)."""
+"""OpenAI kütüphanesiyle (Gemini veya OpenAI üzerinden) kod analizi ve README metni üretimi (TODO 03 ve 04)."""
 import re
 import secrets
 
@@ -59,13 +59,15 @@ def _modele_sor(sistem: str, kullanici: str) -> str:
 
     SDK'nın hata metinleri anahtarın bir bölümünü içerebildiği için gösterilmez.
     """
-    anahtar = config.api_anahtari()
-    if not anahtar:
-        raise YapayZekaHatasi("OPENAI_API_KEY ortam değişkeni tanımlı değil.")
+    saglayici = config.saglayici()
+    if saglayici is None:
+        raise YapayZekaHatasi("GEMINI_API_KEY veya OPENAI_API_KEY ortam değişkeni tanımlı değil.")
     try:
-        istemci = openai.OpenAI(api_key=anahtar, timeout=config.ISTEK_ZAMAN_ASIMI)
+        istemci = openai.OpenAI(
+            api_key=saglayici.anahtar, base_url=saglayici.adres, timeout=config.ISTEK_ZAMAN_ASIMI
+        )
         yanit = istemci.chat.completions.create(
-            model=config.model_adi(),
+            model=saglayici.model,
             messages=[
                 {"role": "system", "content": sistem},
                 {"role": "user", "content": kullanici},
@@ -80,8 +82,11 @@ def _modele_sor(sistem: str, kullanici: str) -> str:
     except openai.APIConnectionError:
         raise YapayZekaHatasi("Ağ hatası: API'ye bağlanılamadı.") from None
     except openai.NotFoundError:
-        raise YapayZekaHatasi(f"Model bulunamadı: {config.model_adi()}") from None
+        raise YapayZekaHatasi(f"Model bulunamadı: {saglayici.model}") from None
     except openai.APIStatusError as hata:
+        # Gemini geçersiz anahtarda 401 yerine 400 döndürür.
+        if hata.status_code == 400 and "api key" in hata.response.text.lower():
+            raise YapayZekaHatasi("Kimlik doğrulama hatası: API anahtarını kontrol edin.") from None
         raise YapayZekaHatasi(f"API hatası (HTTP {hata.status_code}).") from None
     except openai.OpenAIError as hata:
         raise YapayZekaHatasi(f"API hatası ({type(hata).__name__}).") from None

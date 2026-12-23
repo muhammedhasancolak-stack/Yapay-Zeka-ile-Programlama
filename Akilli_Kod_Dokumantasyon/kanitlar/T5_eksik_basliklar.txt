@@ -1,0 +1,22 @@
+
+=== Akıllı Kod Dokümantasyon Sistemi ===
+1 - Tek kaynak dosyadan dokümantasyon üret
+2 - Klasördeki kaynak dosyaları analiz et
+3 - Son oluşturulan belgeyi doğrula
+4 - İşlem geçmişini görüntüle
+0 - Çıkış
+Seçiminiz: 3
+README.md kalite puanı: 70/100
+  - Eksik başlık: Kurulum
+  - Eksik başlık: Dosya Yapısı
+  - Geçerli bir Markdown tablosu yok
+Düzeltme için önce 1 veya 2 ile bu oturumda belge üretin.
+
+=== Akıllı Kod Dokümantasyon Sistemi ===
+1 - Tek kaynak dosyadan dokümantasyon üret
+2 - Klasördeki kaynak dosyaları analiz et
+3 - Son oluşturulan belgeyi doğrula
+4 - İşlem geçmişini görüntüle
+0 - Çıkış
+Seçiminiz: 0
+Çıkış yapıldı.
