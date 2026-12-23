@@ -1,6 +1,5 @@
 """Uygulama ayarları. Gizli değerler yalnızca ortam değişkenlerinden okunur."""
 import os
-from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -11,11 +10,11 @@ load_dotenv(PROJE_KLASORU / ".env")  # var olan ortam değişkenlerini ezmez
 CIKTI_KLASORU = PROJE_KLASORU / "output"
 LOG_KLASORU = PROJE_KLASORU / "logs"
 
-# Gemini'nin OpenAI uyumlu adresi sayesinde iki sağlayıcı da openai kütüphanesiyle çalışır.
-GEMINI_ADRESI = "https://generativelanguage.googleapis.com/v1beta/openai/"
-GEMINI_MODELI = "gemini-flash-latest"
-OPENAI_MODELI = "gpt-4o-mini"
+# Model hata verirse yalnızca bu satırı değiştirin. Diğer seçenekler:
+# "gemini-3.1-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"
+GEMINI_MODELI = "gemini-3.5-flash-lite"
 ISTEK_ZAMAN_ASIMI = 90  # saniye
+DENEME_SAYISI = 3  # model yoğunsa (HTTP 500/503) toplam deneme
 KARAKTER_SINIRI = 20_000
 
 DILLER = {
@@ -38,22 +37,15 @@ ZORUNLU_BASLIKLAR = [
 ]
 
 
-@dataclass(frozen=True)
-class Saglayici:
-    ad: str
-    anahtar: str = field(repr=False)  # hata ayıklama çıktısında görünmesin
-    model: str
-    adres: str | None  # None: OpenAI kütüphanesinin varsayılan adresi
-
-
 def _ortam(ad: str) -> str:
     return os.getenv(ad, "").strip()
 
 
-def saglayici() -> Saglayici | None:
-    """Tanımlı anahtara göre sağlayıcıyı seçer; ikisi de varsa Gemini kullanılır."""
-    if anahtar := _ortam("GEMINI_API_KEY") or _ortam("GOOGLE_API_KEY"):
-        return Saglayici("Gemini", anahtar, _ortam("GEMINI_MODEL") or GEMINI_MODELI, GEMINI_ADRESI)
-    if anahtar := _ortam("OPENAI_API_KEY"):
-        return Saglayici("OpenAI", anahtar, _ortam("OPENAI_MODEL") or OPENAI_MODELI, None)
-    return None
+def api_anahtari() -> str:
+    """Gemini anahtarını döndürür; tanımlı değilse boş metin."""
+    return _ortam("GEMINI_API_KEY") or _ortam("GOOGLE_API_KEY")
+
+
+def model_adi() -> str:
+    """GEMINI_MODEL ortam değişkeni varsa onu, yoksa GEMINI_MODELI değerini kullanır."""
+    return _ortam("GEMINI_MODEL") or GEMINI_MODELI

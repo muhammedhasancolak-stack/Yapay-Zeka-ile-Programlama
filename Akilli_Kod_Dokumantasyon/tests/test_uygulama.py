@@ -19,6 +19,7 @@ sys.path.insert(0, str(KOK))
 
 import config  # noqa: E402
 import main  # noqa: E402
+from anahtar import anahtar_iste, temizle  # noqa: E402
 from belge import belge_adlari, kapsam_disi_ekle  # noqa: E402
 from hatalar import DosyaAtlandi  # noqa: E402
 from kalite import kalite_kontrol_et  # noqa: E402
@@ -44,23 +45,36 @@ class SahteApi(BaseHTTPRequestHandler):
     istekler = []
 
     def do_POST(self):
-        govde = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        veri = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        govde = {
+            "model": self.path.split("/models/")[1].split(":")[0],
+            "anahtar": self.headers["x-goog-api-key"],
+            "sistem": veri["systemInstruction"]["parts"][0]["text"],
+            "kullanici": veri["contents"][0]["parts"][0]["text"],
+        }
         type(self).istekler.append(govde)
         sonuc = type(self).yanitla(govde)
         if isinstance(sonuc, int):
-            kod, veri = sonuc, {"error": {"message": f"Incorrect API key: {ANAHTAR}"}}
+            mesaj = "API key not valid" if sonuc == 400 else "Hata"
+            kod, yanit = sonuc, {"error": {"code": sonuc, "message": f"{mesaj}: {ANAHTAR}", "status": "DENEME"}}
         else:
             kod = 200
-            veri = {
-                "id": "x", "object": "chat.completion", "created": 0, "model": "sahte",
-                "choices": [{"index": 0, "finish_reason": "stop",
-                             "message": {"role": "assistant", "content": sonuc}}],
-            }
-        icerik = json.dumps(veri).encode()
+            yanit = {"candidates": [{"finishReason": "STOP", "content": {
+                "role": "model", "parts": [{"text": sonuc}]}}]}
+        icerik = json.dumps(yanit).encode()
         self.send_response(kod)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(icerik)))
-        self.send_header("x-should-retry", "false")
+        self.end_headers()
+        self.wfile.write(icerik)
+
+    def do_GET(self):  # anahtar doğrulaması: yalnızca ANAHTAR geçerlidir
+        gecerli = self.headers["x-goog-api-key"] == ANAHTAR
+        yanit = {"name": "models/x"} if gecerli else {"error": {"code": 400, "message": "API key not valid"}}
+        icerik = json.dumps(yanit).encode()
+        self.send_response(200 if gecerli else 400)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(icerik)))
         self.end_headers()
         self.wfile.write(icerik)
 
@@ -69,7 +83,7 @@ class SahteApi(BaseHTTPRequestHandler):
 
 
 def readme_istegi_mi(govde):
-    return "## 8." in govde["messages"][0]["content"]
+    return "## 8." in govde["sistem"]
 
 
 class UygulamaTesti(unittest.TestCase):
@@ -90,13 +104,14 @@ class UygulamaTesti(unittest.TestCase):
         for yama in (
             mock.patch.object(config, "CIKTI_KLASORU", self.cikti),
             mock.patch.object(config, "LOG_KLASORU", self.log),
+            mock.patch.object(config, "DENEME_SAYISI", 1),
             mock.patch.object(main, "son_calisma", None),
             mock.patch.dict(os.environ, {
                 # Bilgisayarda tanımlı gerçek anahtarlar testlerde kullanılmasın.
-                "GEMINI_API_KEY": "",
+                "GEMINI_API_KEY": ANAHTAR,
                 "GOOGLE_API_KEY": "",
-                "OPENAI_API_KEY": ANAHTAR,
-                "OPENAI_BASE_URL": f"http://127.0.0.1:{sunucu.server_port}/v1",
+                "GEMINI_MODEL": "",
+                "GOOGLE_GEMINI_BASE_URL": f"http://127.0.0.1:{sunucu.server_port}",
                 "NO_PROXY": "127.0.0.1",
             }),
         ):
@@ -130,6 +145,22 @@ class UygulamaTesti(unittest.TestCase):
         cikti = self.calistir("1", "yok.py")
         self.assertIn("[HATA] Yol bulunamadı: yok.py", cikti)
         self.assertEqual(cikti.count("0 - Çıkış"), 2)
+
+    # --- Anahtar ---
+    def test_yapistirilan_anahtar_temizlenir(self):
+        for metin in (f'  "{ANAHTAR}" ', ANAHTAR * 2, f"\x1b[200~{ANAHTAR}\x1b[201~", f"\x16{ANAHTAR}"):
+            self.assertEqual(temizle(metin), ANAHTAR)
+
+    def test_yanlis_anahtar_acilista_reddedilir(self):
+        cikti = io.StringIO()
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}), mock.patch("sys.stdin") as girdi, \
+                mock.patch("getpass.getpass", side_effect=["", "yanlis-anahtar", ANAHTAR * 2]), \
+                contextlib.redirect_stdout(cikti):
+            girdi.isatty.return_value = True
+            self.assertTrue(anahtar_iste())
+            self.assertEqual(os.environ["GEMINI_API_KEY"], ANAHTAR)
+        self.assertEqual(cikti.getvalue().count("Kimlik doğrulama"), 1)
+        self.assertNotIn(ANAHTAR, cikti.getvalue())
 
     # --- Kaynak okuma ---
     def test_uygunsuz_dosyalar_atlanir(self):
@@ -211,7 +242,7 @@ class UygulamaTesti(unittest.TestCase):
         self.api(lambda g: readme(haric=["Kurulum"]) if readme_istegi_mi(g) else "# Analiz")
         cikti = self.calistir("1", str(self.dosya("a.py")), "e")
         self.assertEqual(len(SahteApi.istekler), 3)  # analiz + README + bir düzeltme
-        self.assertIn("Eksik başlık: Kurulum", SahteApi.istekler[2]["messages"][1]["content"])
+        self.assertIn("Eksik başlık: Kurulum", SahteApi.istekler[2]["kullanici"])
         self.assertIn("Kalite: 90/100", cikti)
         rapor = (self.cikti / "kalite_raporu.txt").read_text(encoding="utf-8")
         self.assertIn("Yeniden üretim: yapıldı", rapor)
@@ -230,7 +261,7 @@ class UygulamaTesti(unittest.TestCase):
         belge = self.cikti / "README.md"
         belge.write_text("eski", encoding="utf-8")
         yol = str(self.dosya("a.py"))
-        beklenen = {401: "Kimlik doğrulama", 429: "Kota", 500: "HTTP 500", 404: "Model bulunamadı", "": "boş yanıt"}
+        beklenen = {401: "Kimlik doğrulama", 429: "Kota", 500: "HTTP 500", 404: "Model bulunamadı", 503: "yoğun", "": "boş yanıt"}
         for yanit, mesaj in beklenen.items():
             with self.subTest(yanit):
                 self.api(lambda _: yanit)
@@ -238,29 +269,34 @@ class UygulamaTesti(unittest.TestCase):
                 self.assertIn(mesaj, cikti)
                 self.assertIn("0 başarılı, 0 atlanan, 1 başarısız", cikti)
                 self.assertNotIn(ANAHTAR, cikti)
-        with mock.patch.dict(os.environ, {"OPENAI_BASE_URL": "http://127.0.0.1:9/v1"}):
+        with mock.patch.dict(os.environ, {"GOOGLE_GEMINI_BASE_URL": "http://127.0.0.1:9"}):
             self.assertIn("Ağ hatası", self.calistir("1", yol, "e"))
-        with mock.patch.dict(os.environ, {"OPENAI_API_KEY": ""}):
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
             self.assertIn("tanımlı değil", self.calistir("1", yol, "e"))
         self.assertEqual(belge.read_text(encoding="utf-8"), "eski")
         self.assertNotIn(ANAHTAR, (self.log / "islem_gecmisi.csv").read_text(encoding="utf-8"))
 
-    def test_gemini_secilir_ve_gecersiz_anahtar_anlasilir(self):
+    def test_model_degisir_ve_gecersiz_anahtar_anlasilir(self):
         yol = str(self.dosya("a.py"))
-        adres = os.environ["OPENAI_BASE_URL"]
-        with mock.patch.object(config, "GEMINI_ADRESI", adres), mock.patch.dict(
-            os.environ, {"GEMINI_API_KEY": ANAHTAR, "GEMINI_MODEL": "gemini-deneme", "OPENAI_BASE_URL": ""}
-        ):
-            self.assertIn("gemini-deneme (Gemini)", self.calistir("1", yol, "e"))
-            self.assertEqual(SahteApi.istekler[0]["model"], "gemini-deneme")
-            self.api(lambda _: 400)
-            self.assertIn("Kimlik doğrulama", self.calistir("1", yol, "e"))
+        self.assertIn("Model: gemini-3.5-flash-lite", self.calistir("1", yol, "e"))
+        self.assertEqual(SahteApi.istekler[0]["anahtar"], ANAHTAR)
+        with mock.patch.dict(os.environ, {"GEMINI_MODEL": "gemini-deneme"}):
+            self.calistir("1", yol, "e")
+        self.assertEqual(SahteApi.istekler[-1]["model"], "gemini-deneme")
+        self.api(lambda _: 400)
+        self.assertIn("Kimlik doğrulama", self.calistir("1", yol, "e"))
+
+    def test_yogun_model_yeniden_denenir(self):
+        yanitlar = iter([503, "# Analiz", readme()])
+        self.api(lambda _: next(yanitlar))
+        with mock.patch.object(config, "DENEME_SAYISI", 2):
+            self.assertIn("Kalite: 100/100", self.calistir("1", str(self.dosya("a.py")), "e"))
 
     def test_bir_dosya_basarisizsa_digerleri_surer(self):
         for ad in ("src/a.py", "src/b.py"):
             self.dosya(ad)
         self.api(lambda g: readme() if readme_istegi_mi(g)
-                 else 500 if "src/a.py" in g["messages"][1]["content"] else "# Analiz")
+                 else 500 if "src/a.py" in g["kullanici"] else "# Analiz")
         cikti = self.calistir("2", str(self.klasor / "src"), "e")
         self.assertIn("Sonuç: 1 başarılı, 0 atlanan, 1 başarısız", cikti)
         self.assertIn("`src/a.py`: Başarısız", (self.cikti / "README.md").read_text(encoding="utf-8"))

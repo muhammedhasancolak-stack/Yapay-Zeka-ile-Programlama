@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 import config
+from anahtar import anahtar_iste
 from belge import belge_adlari, dosya_kaydet, kapsam_disi_ekle, readme_yolu
 from gecmis import gecmis_goster, islem_kaydet
 from hatalar import DosyaAtlandi, UygulamaHatasi, YapayZekaHatasi
@@ -87,8 +88,13 @@ def zaman_metni() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
-def belgele(yollar: list[tuple[Path, str]], proje_adi: str, klasor_modu: bool) -> None:
-    """1. ve 2. seçeneğin ortak akışı: oku, analiz et, README üret, denetle, yaz."""
+def belgele(
+    yollar: list[tuple[Path, str]], proje_adi: str, klasor_modu: bool, onayla=onay_al
+) -> None:
+    """1. ve 2. seçeneğin ortak akışı: oku, analiz et, README üret, denetle, yaz.
+
+    onayla: soruyu alıp True/False döndüren işlev (arayüz kendi onayını verir).
+    """
     global son_calisma
     kaynaklar, atlanan, basarisiz, analizler = [], [], [], []
 
@@ -115,10 +121,8 @@ def belgele(yollar: list[tuple[Path, str]], proje_adi: str, klasor_modu: bool) -
     print("\nAPI'ye gönderilecek dosyalar:")
     for k in kaynaklar:
         print(f"  {k.ad} | {k.dil} | {k.satir_sayisi} satır | {k.karakter_sayisi} karakter")
-    saglayici = config.saglayici()
-    if saglayici:
-        print(f"Model: {saglayici.model} ({saglayici.ad})")
-    if not onay_al("Bu kodları paylaşma izniniz var ve gizli bilgi içermiyorlar mı?"):
+    print(f"Model: {config.model_adi()}")
+    if not onayla("Bu kodları paylaşma izniniz var ve gizli bilgi içermiyorlar mı?"):
         print("İşlem iptal edildi; hiçbir şey gönderilmedi.")
         return
 
@@ -179,7 +183,7 @@ def yol_iste(soru: str, klasor_mu: bool) -> Path:
         raise
 
 
-def belge_dogrula() -> None:
+def belge_dogrula(onayla=onay_al) -> None:
     yol = readme_yolu()
     baslangic = time.perf_counter()
     try:
@@ -200,7 +204,7 @@ def belge_dogrula() -> None:
     if sonuc.puan < 100:
         if son_calisma is None:
             print("Düzeltme için önce 1 veya 2 ile bu oturumda belge üretin.")
-        elif onay_al("Eksikler modele gönderilip belge yeniden üretilsin mi?"):
+        elif onayla("Eksikler modele gönderilip belge yeniden üretilsin mi?"):
             yeni, ilk, sonuc, uretim = denetle_ve_duzelt(son_calisma, metin)
             if uretim == "yapıldı":
                 dosya_kaydet(yol, yeni, yedekle=True)
@@ -253,4 +257,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if not anahtar_iste():
+        sys.exit(1)
     main()

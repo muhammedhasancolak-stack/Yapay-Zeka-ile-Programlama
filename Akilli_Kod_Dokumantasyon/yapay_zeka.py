@@ -1,8 +1,10 @@
-"""OpenAI kütüphanesiyle (Gemini veya OpenAI üzerinden) kod analizi ve README metni üretimi (TODO 03 ve 04)."""
+"""Gemini API ile kod analizi ve README metni üretimi (TODO 03 ve 04)."""
 import re
 import secrets
 
-import openai
+import httpx2
+from google import genai
+from google.genai import errors, types
 
 import config
 from hatalar import YapayZekaHatasi
@@ -54,52 +56,74 @@ Kodun doğrulama davranışı ve bilinen kısıtlar.
 En az iki madde. Her madde "**Öneri (mevcut kodda yok):**" ile başlasın."""
 
 
-def _modele_sor(sistem: str, kullanici: str) -> str:
-    """Tek bir istek gönderir; tüm API hatalarını YapayZekaHatasi'na çevirir.
+def _hata_mesaji(hata: errors.APIError) -> str:
+    """API hatasını kullanıcıya gösterilecek metne çevirir.
 
-    SDK'nın hata metinleri anahtarın bir bölümünü içerebildiği için gösterilmez.
+    Sunucunun mesajı anahtarın bir bölümünü içerebildiği için gösterilmez; yalnızca hata kodu yazılır.
     """
-    saglayici = config.saglayici()
-    if saglayici is None:
-        raise YapayZekaHatasi("GEMINI_API_KEY veya OPENAI_API_KEY ortam değişkeni tanımlı değil.")
-    try:
-        istemci = openai.OpenAI(
-            api_key=saglayici.anahtar, base_url=saglayici.adres, timeout=config.ISTEK_ZAMAN_ASIMI
-        )
-        yanit = istemci.chat.completions.create(
-            model=saglayici.model,
-            messages=[
-                {"role": "system", "content": sistem},
-                {"role": "user", "content": kullanici},
-            ],
-        )
-    except (openai.AuthenticationError, openai.PermissionDeniedError):
-        raise YapayZekaHatasi("Kimlik doğrulama hatası: API anahtarını kontrol edin.") from None
-    except openai.RateLimitError:
-        raise YapayZekaHatasi("Kota veya istek sınırı aşıldı; daha sonra deneyin.") from None
-    except openai.APITimeoutError:
-        raise YapayZekaHatasi("Ağ hatası: API zamanında yanıt vermedi.") from None
-    except openai.APIConnectionError:
-        raise YapayZekaHatasi("Ağ hatası: API'ye bağlanılamadı.") from None
-    except openai.NotFoundError:
-        raise YapayZekaHatasi(f"Model bulunamadı: {saglayici.model}") from None
-    except openai.APIStatusError as hata:
-        # Gemini geçersiz anahtarda 401 yerine 400 döndürür.
-        if hata.status_code == 400 and "api key" in hata.response.text.lower():
-            raise YapayZekaHatasi("Kimlik doğrulama hatası: API anahtarını kontrol edin.") from None
-        raise YapayZekaHatasi(f"API hatası (HTTP {hata.status_code}).") from None
-    except openai.OpenAIError as hata:
-        raise YapayZekaHatasi(f"API hatası ({type(hata).__name__}).") from None
+    if hata.code in (401, 403) or "api key" in str(hata.message).lower():
+        return "Kimlik doğrulama hatası: API anahtarını kontrol edin."
+    if hata.code == 429:
+        return "Kota veya istek sınırı aşıldı; daha sonra deneyin veya config.py'de modeli değiştirin."
+    if hata.code == 404:
+        return f"Model bulunamadı: {config.model_adi()}. config.py'de modeli değiştirin."
+    if hata.code == 503:
+        return f"Model şu an yoğun: {config.model_adi()}. Sonra deneyin veya config.py'de modeli değiştirin."
+    durum = str(hata.status or "")
+    ek = f", {durum}" if re.fullmatch(r"[A-Z_]{1,40}", durum) else ""
+    return f"API hatası (HTTP {hata.code}{ek})."
 
-    if not yanit.choices:
+
+def _modele_sor(sistem: str, kullanici: str) -> str:
+    """Gemini'ye tek bir soru gönderir; tüm API hatalarını YapayZekaHatasi'na çevirir."""
+    anahtar = config.api_anahtari()
+    if not anahtar:
+        raise YapayZekaHatasi("GEMINI_API_KEY ortam değişkeni tanımlı değil.")
+    ayarlar = types.HttpOptions(
+        timeout=config.ISTEK_ZAMAN_ASIMI * 1000,  # milisaniye
+        retry_options=types.HttpRetryOptions(
+            attempts=config.DENEME_SAYISI, http_status_codes=[500, 503]
+        ),
+    )
+    try:
+        with genai.Client(vertexai=False, api_key=anahtar, http_options=ayarlar) as istemci:
+            yanit = istemci.models.generate_content(
+                model=config.model_adi(),
+                contents=kullanici,
+                config=types.GenerateContentConfig(system_instruction=sistem),
+            )
+    except errors.APIError as hata:
+        raise YapayZekaHatasi(_hata_mesaji(hata)) from None
+    except httpx2.TimeoutException:
+        raise YapayZekaHatasi("Ağ hatası: API zamanında yanıt vermedi.") from None
+    except httpx2.HTTPError:
+        raise YapayZekaHatasi("Ağ hatası: API'ye bağlanılamadı.") from None
+
+    if not yanit.candidates:
         raise YapayZekaHatasi("API boş yanıt döndürdü.")
-    secim = yanit.choices[0]
-    if secim.finish_reason == "length":
+    if yanit.candidates[0].finish_reason == types.FinishReason.MAX_TOKENS:
         raise YapayZekaHatasi("API yanıtı yarıda kesildi (uzunluk sınırı).")
-    metin = dis_citi_kaldir(secim.message.content or "")
+    metin = dis_citi_kaldir(yanit.text or "")
     if not metin:
         raise YapayZekaHatasi("API boş yanıt döndürdü.")
     return metin
+
+
+def anahtar_hatasi() -> str:
+    """Anahtarı Gemini'ye sorar; reddedilirse hata metnini, yoksa boş metin döndürür.
+
+    Kod göndermez. Ağ veya yoğunluk hatası anahtarın yanlış olduğunu göstermediği için sayılmaz.
+    """
+    ayarlar = types.HttpOptions(timeout=15_000, retry_options=types.HttpRetryOptions(attempts=1))
+    try:
+        with genai.Client(vertexai=False, api_key=config.api_anahtari(), http_options=ayarlar) as istemci:
+            istemci.models.get(model=config.model_adi())
+    except errors.APIError as hata:
+        mesaj = _hata_mesaji(hata)
+        return mesaj if mesaj.startswith("Kimlik") else ""
+    except httpx2.HTTPError:
+        return ""
+    return ""
 
 
 def dis_citi_kaldir(metin: str) -> str:

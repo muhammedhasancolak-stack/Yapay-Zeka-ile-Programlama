@@ -4,3 +4,96 @@
 2026-12-23 18:20:25,olmayan/dosya.py,-,BASARISIZ,0.00,Yol bulunamadı: olmayan/dosya.py
 2026-12-23 18:20:26,README.md,Markdown,DOGRULAMA,0.00,Kalite 70/100
 2026-12-23 18:20:27,BankaHesabi.java,Java,BASARISIZ,0.30,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:41:06,C:\Users\ASUS\Desktop\Akilli_Kod_Dokumantasyon,-,BASARISIZ,0.00,Bu bir dosya değil: C:\Users\ASUS\Desktop\Akilli_Kod_Dokumantasyon
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/.env.example,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/.gitignore,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/Arayuz_Baslat.bat,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/Baslat.bat,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/arayuz_dosyalari/index.html,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/arayuz_dosyalari/stil.css,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/kanitlar/T3_uygunsuz_dosyalar.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/kanitlar/T4_olmayan_yol.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/kanitlar/T5_eksik_basliklar.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/kanitlar/T6_api_hatasi.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/ornekler/uygunsuz/bos.py,-,ATLANDI,0.00,Dosya boş
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/ornekler/uygunsuz/notlar.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/requirements.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/teslim_notu.md,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/test_sonuclari.md,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/tests/eksik_readme.md,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:43:11,Akilli_Kod_Dokumantasyon/tests/test_uygulama.py,-,ATLANDI,0.00,Gizli bilgi içeriyor olabilir; API'ye gönderilmedi
+2026-12-23 22:43:29,Akilli_Kod_Dokumantasyon/anahtar.py,Python,BASARISIZ,0.59,API hatası (HTTP 400).
+2026-12-23 22:43:29,Akilli_Kod_Dokumantasyon/arayuz.py,Python,BASARISIZ,0.17,API hatası (HTTP 400).
+2026-12-23 22:43:33,Akilli_Kod_Dokumantasyon/belge.py,Python,BASARISIZ,3.18,API hatası (HTTP 400).
+2026-12-23 22:43:33,Akilli_Kod_Dokumantasyon/config.py,Python,BASARISIZ,0.16,API hatası (HTTP 400).
+2026-12-23 22:43:33,Akilli_Kod_Dokumantasyon/gecmis.py,Python,BASARISIZ,0.16,API hatası (HTTP 400).
+2026-12-23 22:43:34,Akilli_Kod_Dokumantasyon/hatalar.py,Python,BASARISIZ,1.24,API hatası (HTTP 400).
+2026-12-23 22:43:34,Akilli_Kod_Dokumantasyon/kalite.py,Python,BASARISIZ,0.17,API hatası (HTTP 400).
+2026-12-23 22:43:34,Akilli_Kod_Dokumantasyon/kaynak.py,Python,BASARISIZ,0.18,API hatası (HTTP 400).
+2026-12-23 22:43:35,Akilli_Kod_Dokumantasyon/main.py,Python,BASARISIZ,0.18,API hatası (HTTP 400).
+2026-12-23 22:43:35,Akilli_Kod_Dokumantasyon/ornekler/ayni_isim/a/islem.py,Python,BASARISIZ,0.20,API hatası (HTTP 400).
+2026-12-23 22:43:35,Akilli_Kod_Dokumantasyon/ornekler/ayni_isim/b/islem.py,Python,BASARISIZ,0.13,API hatası (HTTP 400).
+2026-12-23 22:43:56,Akilli_Kod_Dokumantasyon/ornekler/src/BankaHesabi.java,Java,BASARISIZ,21.25,API hatası (HTTP 400).
+2026-12-23 22:43:56,Akilli_Kod_Dokumantasyon/ornekler/src/ileri/geometri.cpp,C++,BASARISIZ,0.13,API hatası (HTTP 400).
+2026-12-23 22:44:00,Akilli_Kod_Dokumantasyon/ornekler/src/temel/hesaplama.py,Python,BASARISIZ,3.25,API hatası (HTTP 400).
+2026-12-23 22:44:01,Akilli_Kod_Dokumantasyon/yapay_zeka.py,Python,BASARISIZ,1.08,API hatası (HTTP 400).
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/.env.example,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/.gitignore,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/Arayuz_Baslat.bat,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/Baslat.bat,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/arayuz_dosyalari/index.html,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/arayuz_dosyalari/stil.css,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/kanitlar/T3_uygunsuz_dosyalar.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/kanitlar/T4_olmayan_yol.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/kanitlar/T5_eksik_basliklar.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/kanitlar/T6_api_hatasi.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/ornekler/uygunsuz/bos.py,-,ATLANDI,0.00,Dosya boş
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/ornekler/uygunsuz/notlar.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/requirements.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/teslim_notu.md,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/test_sonuclari.md,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/tests/eksik_readme.md,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:50:23,Akilli_Kod_Dokumantasyon/tests/test_uygulama.py,-,ATLANDI,0.00,Gizli bilgi içeriyor olabilir; API'ye gönderilmedi
+2026-12-23 22:50:27,Akilli_Kod_Dokumantasyon/anahtar.py,Python,BASARISIZ,0.48,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:28,Akilli_Kod_Dokumantasyon/arayuz.py,Python,BASARISIZ,0.18,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:28,Akilli_Kod_Dokumantasyon/belge.py,Python,BASARISIZ,0.17,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:28,Akilli_Kod_Dokumantasyon/config.py,Python,BASARISIZ,0.20,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:28,Akilli_Kod_Dokumantasyon/gecmis.py,Python,BASARISIZ,0.18,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:28,Akilli_Kod_Dokumantasyon/hatalar.py,Python,BASARISIZ,0.21,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:29,Akilli_Kod_Dokumantasyon/kalite.py,Python,BASARISIZ,0.19,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:29,Akilli_Kod_Dokumantasyon/kaynak.py,Python,BASARISIZ,0.14,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:29,Akilli_Kod_Dokumantasyon/main.py,Python,BASARISIZ,0.20,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:29,Akilli_Kod_Dokumantasyon/ornekler/ayni_isim/a/islem.py,Python,BASARISIZ,0.20,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:29,Akilli_Kod_Dokumantasyon/ornekler/ayni_isim/b/islem.py,Python,BASARISIZ,0.19,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:29,Akilli_Kod_Dokumantasyon/ornekler/src/BankaHesabi.java,Java,BASARISIZ,0.16,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:30,Akilli_Kod_Dokumantasyon/ornekler/src/ileri/geometri.cpp,C++,BASARISIZ,0.14,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:30,Akilli_Kod_Dokumantasyon/ornekler/src/temel/hesaplama.py,Python,BASARISIZ,0.16,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:50:30,Akilli_Kod_Dokumantasyon/yapay_zeka.py,Python,BASARISIZ,0.17,Kimlik doğrulama hatası: API anahtarını kontrol edin.
+2026-12-23 22:54:30,BankaHesabi.java,Java,BASARILI,27.81,
+2026-12-23 22:54:36,README.md,Markdown,BASARILI,5.86,Kalite 100/100
+2026-12-23 22:54:41,README.md,Markdown,DOGRULAMA,4.63,Kalite 100/100
+2026-12-23 22:54:45,ayni_isim/a/islem.py,Python,BASARILI,2.58,docs/ayni_isim_a_islem_py.md
+2026-12-23 22:54:45,ayni_isim/b/islem.py,Python,BASARILI,0.66,docs/ayni_isim_b_islem_py.md
+2026-12-23 22:54:50,README.md,Markdown,BASARILI,4.25,Kalite 100/100
+2026-12-23 22:54:51,uygunsuz/bos.py,-,ATLANDI,0.00,Dosya boş
+2026-12-23 22:54:51,uygunsuz/notlar.txt,-,ATLANDI,0.00,Desteklenmeyen uzantı
+2026-12-23 22:54:52,olmayan/dosya.py,-,BASARISIZ,0.00,Yol bulunamadı: olmayan/dosya.py
+2026-12-23 22:55:01,src/BankaHesabi.java,Java,BASARILI,6.93,docs/src_BankaHesabi_java.md
+2026-12-23 22:55:02,src/ileri/geometri.cpp,C++,BASARILI,1.42,docs/src_ileri_geometri_cpp.md
+2026-12-23 22:55:04,src/temel/hesaplama.py,Python,BASARILI,1.50,docs/src_temel_hesaplama_py.md
+2026-12-23 22:55:11,README.md,Markdown,BASARILI,7.30,Kalite 100/100
+2026-12-23 22:55:35,BankaHesabi.java,Java,BASARISIZ,9.75,Ağ hatası: API'ye bağlanılamadı.
+2026-12-23 23:04:01,src/BankaHesabi.java,Java,BASARILI,5.55,docs/src_BankaHesabi_java.md
+2026-12-23 23:04:04,src/ileri/geometri.cpp,C++,BASARILI,2.36,docs/src_ileri_geometri_cpp.md
+2026-12-23 23:04:11,src/temel/hesaplama.py,Python,BASARILI,7.03,docs/src_temel_hesaplama_py.md
+2026-12-23 23:04:17,README.md,Markdown,BASARILI,6.53,Kalite 100/100
+2026-12-23 23:05:17,README.md,Markdown,DOGRULAMA,0.02,Kalite 100/100
+2026-12-23 23:07:21,src/BankaHesabi.java,Java,BASARILI,8.83,docs/src_BankaHesabi_java.md
+2026-12-23 23:07:29,src/ileri/geometri.cpp,C++,BASARILI,8.70,docs/src_ileri_geometri_cpp.md
+2026-12-23 23:07:35,src/temel/hesaplama.py,Python,BASARILI,6.05,docs/src_temel_hesaplama_py.md
+2026-12-23 23:07:39,README.md,Markdown,BASARILI,3.57,Kalite 100/100
+2026-12-23 23:10:51,src/BankaHesabi.java,Java,BASARILI,2.08,docs/src_BankaHesabi_java.md
+2026-12-23 23:10:52,src/ileri/geometri.cpp,C++,BASARILI,1.90,docs/src_ileri_geometri_cpp.md
+2026-12-23 23:10:54,src/temel/hesaplama.py,Python,BASARILI,1.34,docs/src_temel_hesaplama_py.md
+2026-12-23 23:11:00,README.md,Markdown,BASARILI,5.99,Kalite 100/100
+2026-12-23 23:11:02,README.md,Markdown,DOGRULAMA,0.02,Kalite 100/100

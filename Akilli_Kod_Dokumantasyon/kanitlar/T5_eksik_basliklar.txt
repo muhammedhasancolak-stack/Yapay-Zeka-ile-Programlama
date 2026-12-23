@@ -1,16 +1,12 @@
-
-=== Akıllı Kod Dokümantasyon Sistemi ===
-1 - Tek kaynak dosyadan dokümantasyon üret
-2 - Klasördeki kaynak dosyaları analiz et
-3 - Son oluşturulan belgeyi doğrula
-4 - İşlem geçmişini görüntüle
-0 - Çıkış
 Seçiminiz: 3
 README.md kalite puanı: 70/100
   - Eksik başlık: Kurulum
   - Eksik başlık: Dosya Yapısı
   - Geçerli bir Markdown tablosu yok
-Düzeltme için önce 1 veya 2 ile bu oturumda belge üretin.
+Eksikler modele gönderilip belge yeniden üretilsin mi? (e/h): e
+Kalite 70/100. Eksikler: Eksik başlık: Kurulum; Eksik başlık: Dosya Yapısı; Geçerli bir Markdown tablosu yok
+Belge bir kez yeniden üretiliyor...
+[OK] README.md düzeltildi. Kalite: 70 -> 100/100
 
 === Akıllı Kod Dokümantasyon Sistemi ===
 1 - Tek kaynak dosyadan dokümantasyon üret
@@ -18,5 +14,3 @@ Düzeltme için önce 1 veya 2 ile bu oturumda belge üretin.
 3 - Son oluşturulan belgeyi doğrula
 4 - İşlem geçmişini görüntüle
 0 - Çıkış
-Seçiminiz: 0
-Çıkış yapıldı.

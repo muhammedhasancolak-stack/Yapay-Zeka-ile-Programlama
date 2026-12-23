@@ -1,0 +1,30 @@
+[UYARI] Bu program için Gemini API anahtarı gerekiyor.
+Anahtarı yapıştırıp Enter'a basın (Ctrl+V olmazsa sağ tıklayın).
+Güvenlik için yapıştırdığınız anahtar ekranda GÖRÜNMEZ.
+Bilgisayarınızda kayıtlı bir anahtar var; onu kullanmak için boş bırakıp Enter'a basın.
+Gemini API anahtarı:
+[OK] Kayıtlı anahtar kullanılacak.
+
+=== Akıllı Kod Dokümantasyon Sistemi ===
+1 - Tek kaynak dosyadan dokümantasyon üret
+2 - Klasördeki kaynak dosyaları analiz et
+3 - Son oluşturulan belgeyi doğrula
+4 - İşlem geçmişini görüntüle
+0 - Çıkış
+Seçiminiz: 1
+Dosya yolu: ornekler/src/BankaHesabi.java
+
+API'ye gönderilecek dosyalar:
+  BankaHesabi.java | Java | 34 satır | 883 karakter
+Model: gemini-3.5-flash-lite
+Bu kodları paylaşma izniniz var ve gizli bilgi içermiyorlar mı? (e/h): e
+[HATA] BankaHesabi.java | Ağ hatası: API'ye bağlanılamadı.
+Hiçbir dosya analiz edilemedi; mevcut belgeler korunuyor.
+Sonuç: 0 başarılı, 0 atlanan, 1 başarısız
+
+=== Akıllı Kod Dokümantasyon Sistemi ===
+1 - Tek kaynak dosyadan dokümantasyon üret
+2 - Klasördeki kaynak dosyaları analiz et
+3 - Son oluşturulan belgeyi doğrula
+4 - İşlem geçmişini görüntüle
+0 - Çıkış

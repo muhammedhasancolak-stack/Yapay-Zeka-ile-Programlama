@@ -30,16 +30,23 @@ def islem_kaydet(dosya_adi: str, dil: str, durum: str, sure: float, aciklama: st
         print(f"[UYARI] İşlem geçmişi yazılamadı: {hata.strerror}")
 
 
-def gecmis_goster(adet: int = 5) -> None:
+def kayitlari_oku(adet: int) -> list[dict[str, str]]:
+    """Son kayıtları eskiden yeniye döndürür."""
     yol = gecmis_yolu()
     if not yol.exists():
-        print("Henüz işlem kaydı yok.")
-        return
+        return []
     try:
         with open(yol, encoding="utf-8-sig", newline="") as dosya:
-            kayitlar = list(csv.DictReader(dosya, restval=""))[-adet:]
+            return list(csv.DictReader(dosya, restval=""))[-adet:]
     except (OSError, UnicodeDecodeError, csv.Error):
         raise UygulamaHatasi("İşlem geçmişi okunamadı.") from None
+
+
+def gecmis_goster(adet: int = 5) -> None:
+    kayitlar = kayitlari_oku(adet)
+    if not kayitlar:
+        print("Henüz işlem kaydı yok.")
+        return
     print(f"Son {len(kayitlar)} kayıt:")
     for k in kayitlar:
         satir = f"{k['zaman']} | {k['durum']:<9} | {k['dosya_adi']} | {k['dil']} | {k['sure_sn']} sn"

@@ -11,7 +11,7 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-API anahtarı `GEMINI_API_KEY` adlı ortam değişkeninden okunur (`GOOGLE_API_KEY` de olur). `Path` değişkeninin
+API anahtarı program açılırken gizli olarak sorulur. Boş bırakılırsa `GEMINI_API_KEY` adlı ortam değişkeninden okunur (`GOOGLE_API_KEY` de olur). `Path` değişkeninin
 içine değil, bu adla ayrı bir değişken olarak eklenmelidir. Tanımladıktan sonra terminali yeniden açın.
 Anahtarı göstermeden kontrol etmek için:
 
@@ -25,6 +25,8 @@ Anahtarı göstermeden kontrol etmek için:
 .venv\Scripts\python main.py
 ```
 
+Kurulumdan sonra `Baslat.bat` dosyasına çift tıklamak da aynı işi yapar.
+
 Otomatik testler (internet ve anahtar gerekmez):
 
 ```powershell
@@ -33,15 +35,16 @@ Otomatik testler (internet ve anahtar gerekmez):
 
 ## Föyden farklı olan nokta
 
-Föy OpenAI API istiyor. Uygulama `openai` kütüphanesini kullanır, ancak istekleri Gemini'nin OpenAI uyumlu
-adresine gönderir. Gemini anahtarı yoksa ve `OPENAI_API_KEY` tanımlıysa kod değişmeden OpenAI kullanılır.
+Föy OpenAI API ve `OPENAI_API_KEY` istiyor. Uygulama bunun yerine Google'ın `google-genai` kütüphanesiyle
+Gemini API'sini ve `GEMINI_API_KEY` değişkenini kullanır. Model `config.py` içindeki `GEMINI_MODELI` satırından değiştirilir.
 
 ## Modüller
 
 | Dosya | Görev |
 |---|---|
 | `main.py` | Menü ve ana akış |
-| `config.py` | Ayarlar, sağlayıcı ve model seçimi |
+| `anahtar.py` | API anahtarını gizli olarak sorma |
+| `config.py` | Ayarlar ve model seçimi |
 | `kaynak.py` | Dosya okuma, klasör tarama |
 | `yapay_zeka.py` | Sistem mesajları, API istekleri |
 | `belge.py` | Belge adları, yazma, yedekleme |
@@ -51,6 +54,5 @@ adresine gönderir. Gemini anahtarı yoksa ve `OPENAI_API_KEY` tanımlıysa kod 
 
 ## Tamamlanmayanlar
 
-- Gerçek API çıktıları (`output/`), T1, T2, T7, T8 ve ekran görüntüleri henüz eklenmedi; bkz. `test_sonuclari.md`.
 - `ornekler/src/BankaHesabi.java` derste verilen dosya değildir; dersteki sürümle değiştirilmelidir.
 - İsteğe bağlı özellikler (Mermaid, İngilizce çıktı, sürüm karşılaştırma) yapılmadı.

@@ -1,0 +1,23 @@
+KALİTE RAPORU
+Zaman: 2026-12-23 23:11:00
+İlk kalite puanı: 100/100
+Son kalite puanı: 100/100
+Eksik başlıklar (ilk): yok
+Eksik başlıklar (son): yok
+Markdown tablosu: var
+Kod bloğu: var
+Yeniden üretim: gerekmedi
+Uyarılar: yok
+Not: Puan yalnızca biçimi ölçer, açıklamaların doğruluğunu garanti etmez.
+
+YENİDEN DOĞRULAMA
+Zaman: 2026-12-23 23:11:02
+İlk kalite puanı: 100/100
+Son kalite puanı: 100/100
+Eksik başlıklar (ilk): yok
+Eksik başlıklar (son): yok
+Markdown tablosu: var
+Kod bloğu: var
+Yeniden üretim: yapılmadı
+Uyarılar: yok
+Not: Puan yalnızca biçimi ölçer, açıklamaların doğruluğunu garanti etmez.
